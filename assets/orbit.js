@@ -4,19 +4,24 @@
   'use strict';
   var FULL = 2 * Math.PI, START = Math.PI * 0.625;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var touch = window.matchMedia('(hover: none)'); // no mouse: every name shows all the time
 
   function mount(root) {
     if (root.classList.contains('is-ready')) return;
     var items = [].slice.call(root.querySelectorAll('.orbit-item')), btn = root.querySelector('.orbit-pause');
     var turn = (Number(root.dataset.turn) || 70) * 1000, angle = 0, last = 0, stopped = false, seen = true;
     var held = null, focused = null, mouse = null; // held: the circle being looked at, which stops the ring
+    function always() { return touch.matches || still.matches || root.clientWidth <= 700; }
 
     function draw() {
       items.forEach(function (el, i) {
         var t = START + angle + i * FULL / items.length, y = Math.sin(t);
         el.style.setProperty('--x', Math.cos(t).toFixed(4));
         el.style.setProperty('--y', y.toFixed(4));
-        el.style.zIndex = el === held ? 50 : y < 0 ? 10 : 30 + Math.round(y * 8); // behind the farmer at the back, in front of him at the front
+        // behind the farmer at the back, in front of him at the front. Where every name shows (phones, small boxes, less motion),
+        // only a circle right behind his head goes behind him, so names at the sides of the ring are never hidden by him.
+        var back = y < 0 && (!always() || Math.abs(Math.cos(t)) < 0.45);
+        el.style.zIndex = el === held ? 50 : back ? 10 : 30 + Math.round(y * 8);
       });
     }
     function step(now) {
@@ -51,6 +56,7 @@
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (r) { seen = r[r.length - 1].isIntersecting; }).observe(root);
     root.classList.add('is-ready');
+    draw();
     requestAnimationFrame(step);
   }
 

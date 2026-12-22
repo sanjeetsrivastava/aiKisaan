@@ -86,3 +86,26 @@ a{color:var(--link)}
 
 /* Home: space between the quick cards and the FPO band */
 #fpo.p-deep{margin-top:clamp(40px,6vw,64px)}
+
+/* Saarathi: expert profiles */
+.experts.people{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-bottom:2rem}
+.expert.person{padding:1.4rem}
+.expert.person .who{align-items:center}
+.expert .ph{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--p-mint)}
+.expert.person .role{margin:.1rem 0 .45rem;color:var(--muted);font-weight:600}
+.expert.person h3{font-size:1.3rem;margin:0}
+.expert.person dl{margin-top:1.1rem;grid-template-columns:8.5rem 1fr}
+.expert.person dd{color:var(--ink)}
+.expert.person .bio{margin:1rem 0 0;color:var(--muted)}
+@media (max-width:520px){.expert.person dl{grid-template-columns:1fr;gap:.1rem}.expert.person dd{margin-bottom:.5rem}}
+.areas-h{font-size:1.15rem;margin:0 0 .8rem}
+
+
+/* alignment: the header lines up with the page content below it */
+.p-top .wrap{width:min(1140px,100% - 40px)}
+/* Home: room between words and picture in the top section and the FPO band; the FPO picture gets more width, and stacks below the words on tablets and phones */
+.p-hero .wrap{gap:clamp(24px,4vw,56px)}
+#fpo .p-eco{gap:clamp(28px,4vw,64px);grid-template-columns:1fr}
+#fpo .p-lead{max-width:52ch}
+#fpo .p-cockpit{max-width:860px;justify-self:center}
+@media (min-width:1100px){#fpo .p-eco{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}#fpo .p-cockpit{max-width:none}}
