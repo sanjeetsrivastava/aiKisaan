@@ -100,3 +100,12 @@ a{color:var(--link)}
 @media (max-width:520px){.expert.person dl{grid-template-columns:1fr;gap:.1rem}.expert.person dd{margin-bottom:.5rem}}
 .areas-h{font-size:1.15rem;margin:0 0 .8rem}
 
+
+/* alignment: the header lines up with the page content below it */
+.p-top .wrap{width:min(1140px,100% - 40px)}
+/* Home: room between words and picture in the top section and the FPO band; the FPO picture gets more width, and stacks below the words on tablets and phones */
+.p-hero .wrap{gap:clamp(24px,4vw,56px)}
+#fpo .p-eco{gap:clamp(28px,4vw,64px);grid-template-columns:1fr}
+#fpo .p-lead{max-width:52ch}
+#fpo .p-cockpit{max-width:860px;justify-self:center}
+@media (min-width:1100px){#fpo .p-eco{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}#fpo .p-cockpit{max-width:none}}
