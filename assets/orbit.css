@@ -1,0 +1,47 @@
+/* aiKisaan orbit: the farmer photo with topic circles turning around him. Reusable on any page.
+   Add <link rel="stylesheet" href="assets/orbit.css">, the <div class="orbit" data-orbit> block and <script src="assets/orbit.js" defer></script>.
+   It sizes itself from the width of its own box. Change these four colours to suit the background. */
+.orbit{--orbit-line:#008000;--orbit-label-bg:#0a0a0a;--orbit-label-ink:#fff;--orbit-focus:#0a0a0a;container:orbit/inline-size;position:relative;width:100%;max-width:1600px;margin-inline:auto}
+.orbit-stage{
+ --z:clamp(60px,38px + 5.63cqw,100px);     /* circle size */
+ --rx:min(520px,50cqw - 58px);--ry:clamp(170px,255.2px - 7.75cqw,225px);--cy:clamp(262px,216.5px + 11.7cqw,345px);--depth:0;
+ position:relative;height:clamp(570px,526px + 11.27cqw,650px);overflow:clip}
+/* wide: the photo is never cropped top or bottom, and the circles ride along the middle of the glass ring in it.
+   Measured on the photo: ring centre 43.5% down, half-height 26.5% of the photo's height, half-width 26.2% of its width (61.1% of its height).
+   Where the box is narrow the photo is made a little shorter, so the whole ring still fits across. */
+@container orbit (min-width:700px){.orbit-stage{--h:max(min(560px,(50cqw - 64px)/.611),42.875cqw);height:var(--h);--cy:calc(var(--h)*.435);--ry:calc(var(--h)*.265);--rx:calc(var(--h)*.611)}}
+@container orbit (min-width:860px){.orbit-stage{--depth:.2}}
+@container orbit (min-width:1600px){.orbit-stage{border-radius:24px}}
+/* no mouse, or less motion: all the names show at once, so keep the circles one size and a little smaller */
+@media (hover:none),(prefers-reduced-motion:reduce){.orbit .orbit-stage{--depth:0}.orbit-stage{--z:clamp(60px,38px + 5.63cqw,84px)}}
+/* the smallest phones: smaller circles on a taller ring, so the names don't touch */
+@container orbit (max-width:375px){.orbit-stage{--z:54px;--rx:calc(50cqw - 43px);--ry:238px;--cy:272px;height:586px}}
+/* the photo, and on top of it the farmer cut out of the same photo: circles at the back of the ring pass between the two */
+.orbit-photo,.orbit-farmer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.orbit-farmer{z-index:20;pointer-events:none}
+.orbit-list{list-style:none;margin:0;padding:0}
+/* --x and --y (-1 to 1) are the circle's place on the ring. orbit.js turns them. */
+.orbit-item{position:absolute;left:50%;top:0;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);transform:translate(calc(var(--x)*var(--rx)),calc(var(--cy) + var(--y)*var(--ry))) scale(calc(1 + var(--y)*var(--depth)));border-radius:50%;color:#008000;text-decoration:none}
+.orbit-disc{display:grid;place-items:center;box-sizing:border-box;width:100%;height:100%;border:2px solid #008000;border-radius:50%;background:#d2f5d7;transition:transform .2s}
+.orbit-disc svg{width:66%;height:66%}
+.orbit svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.orbit svg .gold{stroke:#f2c56b}
+.orbit-label{position:absolute;left:50%;top:calc(100% + 17px);transform:translateX(-50%);width:max-content;padding:3px 14px;border-radius:999px;background:var(--orbit-label-bg);color:var(--orbit-label-ink);font-size:17px;font-weight:600;line-height:1.5;opacity:0;transition:opacity .15s;pointer-events:none}
+.orbit-item:hover .orbit-disc,.orbit-item.is-held .orbit-disc,.orbit-item:focus-visible .orbit-disc{transform:scale(1.25)}
+.orbit-item:hover .orbit-label,.orbit-item.is-held .orbit-label,.orbit-item:focus-visible .orbit-label{opacity:1}
+.orbit-item:focus-visible{outline:0}
+.orbit-item:focus-visible .orbit-disc{outline:3px solid var(--orbit-focus);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media (hover:none),(prefers-reduced-motion:reduce){.orbit-label{opacity:1;top:calc(100% + 5px)}
+ .orbit-item:hover .orbit-label,.orbit-item.is-held .orbit-label,.orbit-item:focus-visible .orbit-label{top:calc(100% + 15px)}}
+@container orbit (max-width:700px){
+ .orbit-label{opacity:1;top:calc(100% + 3px);max-width:92px;padding:1px 7px;border-radius:8px;font-size:14px;line-height:1.2;text-align:center}
+ .orbit-item:hover .orbit-label,.orbit-item.is-held .orbit-label,.orbit-item:focus-visible .orbit-label{top:calc(100% + 11px)}}
+@container orbit (max-width:375px){.orbit-label{max-width:82px;padding:1px 4px;font-size:13px}}
+.orbit-pause{position:absolute;z-index:60;right:max(12px,50cqw - 570px);bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid #008000;border-radius:50%;background:#fff;color:#008000;cursor:pointer}
+.orbit-pause:focus-visible{outline:3px solid var(--orbit-focus);outline-offset:3px}
+.orbit-pause svg{width:28px;height:28px;stroke-width:5}
+.orbit-pause .play,.orbit-pause[aria-pressed=true] .pause{display:none}
+.orbit-pause[aria-pressed=true] .play{display:block}
+.orbit:not(.is-ready) .orbit-pause{display:none}
+/* less motion: a still ring with every name showing */
+@media (prefers-reduced-motion:reduce){.orbit-disc,.orbit-label{transition:none}.orbit .orbit-pause{display:none}}
