@@ -1,0 +1,64 @@
+
+/* The page of one Saarathi subject. Its colour is the colour of its plot on the Saarathi page (same values as in saarathi.css). */
+.su-farm{--plot:var(--earth)}.su-business{--plot:var(--grain)}.su-finance{--plot:var(--leafy)}.su-technology{--plot:var(--moss)}.su-projects{--plot:color-mix(in srgb,var(--mint) 74%,var(--green))}
+.su-top{background:var(--plot);color:var(--ink-g);display:grid}
+.su-top.su-technology{color:#fff}
+.su-t{padding:20px var(--pad) 36px;display:grid;gap:18px;align-content:center;justify-items:start}
+.su-crumbs{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;color:inherit;margin:0}
+.su-crumbs a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
+.su-crumbs .sep,.su-crumbs span{color:inherit}
+.su-h{display:flex;align-items:center;gap:18px}
+.su-h svg{flex:none;width:clamp(76px,9vw,116px);height:auto}
+.su-h h1{font-size:var(--text-h1);line-height:1.15;font-weight:700;text-wrap:balance;color:inherit}
+html[data-lang=hi] .su-h h1{line-height:1.4}
+main .su-ab{font-size:var(--text-lead);line-height:1.55;max-width:56ch;text-wrap:pretty}
+html[data-lang=hi] main .su-ab{line-height:1.75}
+.su-cta{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
+.su-cta .btn-primary{background:var(--forest);border-color:var(--forest);color:#fff}
+.su-cta .btn-primary:hover{background:#fff;border-color:#fff;color:var(--forest);filter:none}
+.su-cta .btn-ghost{background:none;border-color:currentColor;color:inherit}
+.su-cta .btn-ghost:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+.su-technology .su-cta .btn-primary{background:var(--grain);border-color:var(--grain);color:var(--ink-g)}
+.su-pic{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 30%;order:-1}
+.su-ex{background:#fff;color:var(--ink-g);padding:clamp(44px,5vw,72px) var(--pad);scroll-margin-top:68px}
+.su-ex-h{display:grid;gap:12px;padding-bottom:28px}
+.su-ex-h p{max-width:68ch}
+main :is(.su-ex,.su-more,.su-next) h2{font-size:var(--text-h2);line-height:1.25;font-weight:700}
+html[data-lang=hi] main :is(.su-ex,.su-more,.su-next) h2{line-height:1.45}
+.su-people{list-style:none;padding:0;display:grid;gap:0 40px}
+.su-people>li{border-top:var(--ln) solid var(--forest);padding:20px 0 26px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.su-face{width:72px;height:72px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--leafy);color:var(--forest);font-size:var(--text-h2);font-weight:700}
+.su-people h3{font-size:var(--text-h3);line-height:1.35;font-weight:700}
+.su-people p{line-height:1.5;margin-top:2px}
+main .su-people .su-at{color:var(--moss);font-weight:600}
+.su-people a,.su-more a{color:var(--moss);font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
+.su-people>.su-none{grid-template-columns:1fr}
+.su-more{background:var(--leafy);color:var(--ink-g);padding:clamp(40px,4.6vw,66px) var(--pad);display:grid;gap:34px clamp(36px,5vw,72px)}
+.su-more ul{list-style:none;padding:0;margin-top:12px}
+.su-more li{border-top:1px solid var(--moss);padding:11px 0;line-height:1.5}
+.su-more p{margin-top:12px;max-width:52ch}
+.su-next{background:var(--forest);color:#fff;padding:clamp(40px,4.6vw,66px) var(--pad) clamp(48px,5vw,72px)}
+.su-next ul{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:26px 16px}
+.su-next a{color:#fff;font-weight:600;line-height:1.35;text-decoration:none;display:grid;justify-items:center;gap:10px;text-align:center}
+.su-next svg{width:84px;height:84px;transition:transform .2s}
+.su-next a:hover svg{transform:scale(1.07)}.su-next a:hover span{text-decoration:underline;text-underline-offset:5px}
+.su-next a:focus-visible{outline:3px solid #fff;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.su-next svg{transition:none}}
+@media (max-width:479px){.su-cta{display:grid;width:100%}}
+@media (min-width:680px){.su-people{grid-template-columns:1fr 1fr}.su-people>.su-none{grid-column:1/-1}.su-next ul{grid-template-columns:repeat(4,1fr)}.su-more{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.su-top{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:480px}.su-t{padding-block:36px 48px;padding-right:clamp(36px,5vw,80px)}.su-pic{order:0;height:100%;aspect-ratio:auto;min-height:0;position:relative}
+ .su-people{grid-template-columns:repeat(3,1fr)}.su-more{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.su-top{max-height:none}.su-pic{contain:size;width:100%}}
+.su-people summary{cursor:pointer;color:var(--moss);font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+.su-people summary>span{text-decoration:underline;text-underline-offset:5px}
+.su-people summary::-webkit-details-marker{display:none}
+.su-people summary::after{content:"+";font-size:var(--text-h2);line-height:1}
+.su-people details[open] summary::after{content:"−"}
+.su-people dl{margin-top:8px;line-height:1.5}
+.su-people dt{font-weight:700;border-top:1px solid var(--sprig);padding-top:8px}
+.su-people dd{margin:0;padding-bottom:10px}
+.su-apply{padding-top:12px}
+.su-apply a{color:var(--moss);font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
+/* sample profiles: dashed circle and a yellow tag, so nobody takes them for real people */
+.su-face.su-open{background:none;border:2px dashed currentColor;color:var(--forest)}
+main .su-people .su-tag{justify-self:start;width:max-content;margin-bottom:6px;padding:2px 10px;background:var(--grain);color:var(--ink-g);font-weight:600;border-radius:4px}

@@ -2,14 +2,14 @@
    Loaded after each page's own styles: it re-themes them (colours, type, cards, page tops) and adds the
    shared header, phone tab bar, footer, home page and join page. Brand: Kisaan Green #008000, Kisaan Mint #D2F5D7. */
 :root,:root[data-theme="light"]{
- --bg:#fbf8f1;--surface:#fff;--ink:#18231b;--muted:#4d5a50;--line:#e3ddcf;--tint:#eef6e8;
+ --surface:#fff;--muted:#4d5a50;--tint:#eef6e8;
  --brand:#0d3b1e;--leaf:#008000;--gold:#e8b75a;--gold-soft:#f6e7c6;--gold-ink:#835204;
  --btn-bg:#008000;--btn-solid:#008000;--btn-ink:#fff;--link:#006400;--frame:#0d3b1e;
  --glass:#fff;--glass-line:#e3ddcf;--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.05);
  --p-green:#008000;--p-on-green:#fff;--p-deep:#0d3b1e;--p-on-deep:#f6f3ea;--p-mint:#d2f5d7;--p-gtext:#006400;--p-wm:#0a0a0a;
  --head:'Baloo 2','Mukta',system-ui,sans-serif;--body:'Mukta',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif}
 :root[data-theme="dark"]{
- --bg:#101611;--surface:#18201a;--ink:#ecebe4;--muted:#b4bcb3;--line:#2c372e;--tint:#141d16;
+ --surface:#18201a;--muted:#b4bcb3;--tint:#141d16;
  --brand:#a6ecb0;--leaf:#7fd98c;--gold:#e8b75a;--gold-soft:#3a2c10;--gold-ink:#e8b75a;
  --btn-bg:#7fd98c;--btn-solid:#7fd98c;--btn-ink:#0b1a0e;--link:#a6ecb0;--frame:#2c372e;
  --glass:#18201a;--glass-line:#2c372e;--shadow:0 1px 2px rgb(0 0 0/.4),0 4px 16px rgb(0 0 0/.3);

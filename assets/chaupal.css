@@ -1,0 +1,168 @@
+/* chaupal: this page only. The shared look is in field.css.
+   People sitting and talking: spoken lines are large and stand on a furrow that dips like the tail of a speech bubble,
+   and the page comes to rest on the stone platform of the village chaupal. */
+main>[class^=ch-]{--drop:clamp(48px,5vw,72px)}
+[class^=ch-] .ha-things{--h:clamp(52px,5.6cqw,82px)}
+
+/* type */
+main>[class^=ch-] h2{font-size:var(--text-h2);line-height:1.05;font-weight:700;text-wrap:balance}
+html[data-lang=hi] main>[class^=ch-] h2{font-size:var(--text-h2);line-height:1.35}
+.ch-hero h1{color:#fff;font-size:var(--text-h1);line-height:1.03;text-wrap:balance}
+html[data-lang=hi] .ch-hero h1{font-size:var(--text-h1);line-height:1.36}
+.ch-gold,.ch-gold:hover{color:var(--ink-g)}
+.ch-gold{background:var(--grain)}.ch-gold:hover,.ch-dark:hover{background:#fff}
+.ch-dark{background:var(--forest);color:#fff}.ch-dark:hover{color:var(--forest)}
+.ch-open{background:none;color:var(--ink-g);border-color:var(--ink-g)!important}.ch-open:hover{background:var(--ink-g);color:#fff}
+:is(.ch-hero,.ch-ans,.ch-start) :focus-visible{outline-color:#fff}
+
+main>[class^=ch-] :is(p:not(.ha-say,.ch-lead,.ch-cap),dd){text-wrap:pretty}
+
+/* a spoken line */
+.ch-said{list-style:none;padding:0;display:grid;gap:clamp(30px,3cqw,44px);font:500 var(--text-h3)/1.2 var(--head)}
+html[data-lang=hi] .ch-said{line-height:1.5;font-size:var(--text-h3)}
+.ch-said li{position:relative;justify-self:start;box-sizing:border-box;max-width:min(94%,var(--m,94%));padding:0 .3em .22em 0;border-bottom:var(--ln) solid var(--say);text-wrap:balance}
+html[data-lang=hi] .ch-said li{padding-bottom:.08em;max-width:min(94%,var(--mh,94%))}
+@media (min-width:700px) and (max-width:899px){html .ch-said li{max-width:94%!important}}
+.ch-tail{position:absolute;left:26px;top:100%;width:34px;height:22px;overflow:visible;fill:none;stroke:var(--say);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ch-tail .ch-gap{fill:var(--bg);stroke:none}
+.ch-said li:nth-child(even){justify-self:end}
+.ch-said{width:100%}
+.ch-said li:nth-child(even) .ch-tail{left:auto;right:26px;transform:scaleX(-1)}
+
+/* 1 hero */
+.ch-hero{position:relative;--thread:var(--sprig);--turn:clamp(44px,5vw,72px);background:var(--forest);color:#fff;padding-bottom:var(--turn)}
+.ch-hero picture,.ch-hero img{display:block;width:100%}
+.ch-hero img{height:auto}
+.ch-hero-t{padding:26px var(--pad) 0;display:grid;gap:18px;align-content:start}
+.ch-hero p{color:var(--leafy)}
+main .ch-lead{font-size:var(--text-lead);line-height:1.35;color:#fff;text-wrap:balance}html[data-lang=hi] main .ch-lead{line-height:1.6}
+.ch-hero .ha-things{color:var(--sprig);padding-top:14px;--h:clamp(56px,6.6cqw,96px)}
+.ch-hero .ha-hen{--h:clamp(42px,4.4cqw,64px)}
+.ha-l11{left:0;right:var(--e);bottom:0;height:var(--turn)}
+.ha-l11::before,.ha-l15::before,.ha-l15::after{bottom:0}.ha-l15::after{left:0}
+@media (min-width:900px) and (max-width:1099px){.ch-hero img{aspect-ratio:800/491;object-fit:cover;object-position:50% 42%}} /* only the top and bottom are cut, never a face at the side */
+@media (min-width:1100px){
+ .ch-hero{display:grid;grid-template-columns:41cqw 59cqw;min-height:clamp(610px,51.5cqw,840px)}
+ .ch-hero picture{grid-area:1/2;position:relative}
+ .ch-hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 38%}
+ .ch-hero-t{grid-area:1/1;padding:clamp(28px,3.6cqw,56px) 28px 0 var(--pad);display:flex;flex-direction:column}
+ .ch-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ch-hero h1{font-size:var(--text-h1)}
+ .ch-hero .ha-things{margin-top:auto}
+ .ch-hero .btn{padding-inline:1.25rem}
+}
+
+@media (min-width:1500px){.ch-hero{grid-template-columns:45cqw 55cqw}.ch-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ch-hero h1{font-size:var(--text-h1)}} /* the words start further in on wide screens, so they get a wider side */
+
+/* 2 two sides of one conversation */
+.ch-two{position:relative;display:grid;--thread:var(--forest)}
+.ch-two>div{position:relative;display:grid;gap:18px;align-content:start;justify-items:start;padding:clamp(44px,5vw,76px) var(--pad)}
+.ch-two h2{white-space:nowrap}
+.ch-two .ha-eg{margin-top:14px}
+.ch-ans{background:var(--moss);color:#fff;--bg:var(--moss);--say:var(--sprig)}
+.ch-ans h2{color:var(--leafy)}.ch-ans .ha-eg{color:var(--wheat)}
+.ch-ans .btn{margin-top:26px}
+.ch-com{background:var(--earth);color:var(--forest);--bg:var(--earth);--say:var(--forest)}
+.ch-two .ch-com{padding-bottom:calc(var(--drop) + 64px)}
+.ch-rail{position:absolute;right:var(--e);top:0;bottom:0;border-right:var(--ln) solid var(--sprig)}
+.ha-l12{left:50%;right:var(--e);top:0;bottom:var(--drop)}
+.ha-l13{left:var(--e);right:50%;bottom:0;height:calc(var(--drop) + var(--ln))}
+@media (min-width:900px){
+ .ch-two{grid-template-columns:50cqw 50cqw}
+ .ch-rail{display:none}
+ .ch-two .ch-ans{padding-right:clamp(24px,4cqw,60px);padding-bottom:calc(var(--drop) + 56px)}
+ .ch-two .ch-com{padding-left:clamp(24px,4cqw,60px)}
+ main .ch-two h2{font-size:var(--text-h2)}html[data-lang=hi] main .ch-two h2{font-size:var(--text-h2)}
+ .ha-l12{left:0}.ha-l13{--thread:var(--sprig)}
+}
+
+/* 3 the app screen stands on the furrow; each fact runs along a line to the place on the screen it speaks about */
+.ch-feed{position:relative;--thread:var(--forest);background:var(--leafy);color:var(--forest);padding:clamp(48px,5.4vw,80px) var(--pad) var(--drop)}
+.ha-l14{left:var(--e);right:50%;top:0;bottom:var(--drop)}
+.ha-l15{left:50%;right:var(--e);bottom:0;height:calc(var(--drop) + var(--ln))}
+main .ch-cap{margin:0;text-wrap:pretty;max-width:30em}
+.ch-look{position:relative;display:grid;gap:30px}
+.ch-look h2{order:-2}
+.ch-look img{position:relative;z-index:2;display:block;width:min(100%,330px);height:auto;justify-self:center}
+.ch-look dl{display:grid;gap:28px}
+.ch-look dt{text-wrap:balance;font:600 var(--text-h3)/1.2 var(--head);padding-bottom:6px;border-bottom:var(--ln) solid var(--forest)}
+html[data-lang=hi] .ch-look dt{line-height:1.4;padding-bottom:2px}
+.ch-look dd{font-size:var(--text-body);line-height:1.5;padding-top:10px}
+html[data-lang=hi] .ch-look dd{line-height:1.7}
+@media (max-width:699px){.ch-look dl{order:-1}.ch-look .ch-cap{margin:6px 0 -8px}}
+@media (min-width:700px){.ch-look{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(36px,5cqw,60px);align-items:center}.ch-look :is(h2,.ch-cap){grid-column:1/-1}.ch-look .ch-cap{margin-bottom:14px}.ch-look img{width:100%;max-width:440px;align-self:end}.ch-look dl{align-self:stretch;align-content:space-between;padding-bottom:44px}}
+@media (min-width:1300px){
+ .ch-look{--ph:clamp(400px,31cqw,460px);--lw:calc((100% - var(--ph))*.52);display:block;height:calc(var(--ph)*1.95)} /* the picture is 560 by 1092 */
+ main .ch-look h2{font-size:var(--text-h2);width:calc(var(--lw) - 24px)}html[data-lang=hi] main .ch-look h2{font-size:var(--text-h2)}
+ .ch-look .ch-cap{width:calc(var(--lw) - 44px);margin:20px 0 0;font-size:var(--text-body);line-height:1.5}html[data-lang=hi] .ch-look .ch-cap{margin-top:12px}
+ .ch-look img{position:absolute;top:0;left:var(--lw);width:var(--ph);max-width:none}
+ .ch-look dl{display:block;padding:0}
+ .ch-look dl>div{position:absolute;box-sizing:border-box;height:0;border-top:var(--ln) solid var(--forest)}
+ .ch-look dt{position:absolute;bottom:3px;border:0}
+ .ch-look dd{padding-top:12px}
+ .ch-look :is(.ch-p1,.ch-p2,.ch-p4){right:0;left:calc(var(--lw) + var(--ph) - 6px);padding-left:40px}
+ .ch-look :is(.ch-p3,.ch-p5){left:0;width:calc(var(--lw) + 6px);padding-right:40px}
+ .ch-p1{top:5.3%}.ch-p2{top:26.6%}.ch-p3{top:58.2%}.ch-p4{top:70.3%}.ch-p5{top:84.2%}
+}
+
+/* 4 small things to say */
+.ch-start{position:relative;--thread:var(--sprig);--bg:var(--forest);--say:var(--sprig);background:var(--forest);color:#fff;padding-bottom:var(--drop)}
+.ch-field{position:relative;z-index:2;display:block;width:100%;height:auto}
+.ch-start-t{display:grid;gap:18px;padding:34px var(--pad) 48px}
+.ch-start h2{color:var(--leafy)}
+.ch-start .ha-eg{color:var(--grain);margin-top:10px}
+.ch-start .ch-said li:nth-child(3n+2){color:var(--grain)}
+.ha-l16{left:50%;right:var(--e);top:0;bottom:var(--drop)}
+.ha-l17,.ha-l18{z-index:3}
+.ha-l17{left:var(--e);right:50%;bottom:0;height:calc(var(--drop) + var(--ln))}
+@media (max-width:899px){.ch-start .ha-l16{top:100cqw}}
+@media (min-width:900px){
+ .ch-start{display:grid;grid-template-columns:46cqw minmax(0,1fr)}
+ .ch-field{height:100%;object-fit:cover;object-position:38% 50%}
+ .ch-start-t{align-content:center;padding:clamp(48px,5vw,76px) var(--pad) clamp(40px,4vw,60px) clamp(32px,4.6cqw,72px)}
+}
+
+/* 5 the FPO: its members stand behind the platform, which begins at the foot of this part */
+.ch-fpo{position:relative;--thread:var(--forest);background:var(--leafy);color:var(--forest);padding:clamp(48px,5.4vw,84px) var(--pad) 0}
+.ch-fpo-t{display:grid;gap:18px;justify-items:start}
+.ch-group{position:relative;z-index:2;display:block;height:auto;max-width:none;width:calc(100cqw - var(--e)*2);margin:34px 0 0 calc(var(--e)*-1)}
+.ha-l18{left:var(--e);right:0;top:0;bottom:0}
+@media (min-width:900px){
+ .ch-fpo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 clamp(24px,3cqw,44px)}
+ .ch-group{grid-area:1/1;width:min(770px,51cqw);margin:0;align-self:end;justify-self:end}
+ .ch-fpo-t{grid-area:1/2;padding-bottom:clamp(44px,4.6cqw,72px)}
+ main .ch-fpo h2{font-size:var(--text-h2)}html[data-lang=hi] main .ch-fpo h2{font-size:var(--text-h2)}
+}
+
+/* 6 the stone platform: one long capstone, then courses of uneven stones, their joints drawn with the furrow's line. The gold stone is the warning about money. */
+.ch-stone{background:var(--forest);color:var(--forest);display:grid;gap:var(--ln);padding-bottom:var(--ln)}
+.ch-stone h2{background:var(--earth);padding:calc(var(--g)*2 + max(.45em,34px)) var(--pad) .34em}
+main>.ch-stone h2{font-size:var(--text-h2)}
+html[data-lang=hi] main>.ch-stone h2{font-size:var(--text-h2);padding-block:calc(var(--g)*2 + max(.42em,26px)) .14em}
+.ch-course{display:block;width:100%;height:clamp(34px,4cqw,58px);background:#a9d3a0;fill:none;stroke:var(--forest);stroke-width:3}
+.ch-course path{vector-effect:non-scaling-stroke}
+.ch-stone ul{list-style:none;padding:0;display:grid;gap:var(--ln)}
+.ch-stone li{padding:30px var(--pad) 34px;background:var(--earth)}
+.ch-stone h3{font-size:var(--text-h3);line-height:1.15;font-weight:600;margin-bottom:.35em;text-wrap:balance}
+html[data-lang=hi] .ch-stone h3{line-height:1.4;margin-bottom:.2em}
+.ch-stone li p{max-width:30em;font-size:var(--text-lead);line-height:1.5}html[data-lang=hi] .ch-stone li p{line-height:1.7}
+.ch-stone .ch-s2,.ch-stone .ch-s3{background:#b5dbaa}
+.ch-stone .ch-s4{background:var(--grain);color:var(--ink-g)}
+@media (min-width:900px){
+ .ch-stone ul{grid-template-columns:repeat(24,minmax(0,1fr))}
+ .ch-stone li{padding-block:clamp(38px,4cqw,60px)}
+ .ch-s1{grid-column:1/15;padding-right:40px!important;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%)}
+ .ch-s2{grid-column:15/25;padding-left:36px!important;margin-left:-13px;clip-path:polygon(13px 0,100% 0,100% 100%,0 100%)}
+ .ch-s3{grid-column:1/12;padding-right:40px!important;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}
+ .ch-s4{grid-column:12/25;padding-left:52px!important;margin-left:-14px;clip-path:polygon(0 0,100% 0,100% 100%,14px 100%)}
+}
+
+/* 7 on to Haat */
+.ch-haat{background:var(--grain);color:var(--ink-g);padding-bottom:var(--drop)}
+.ch-haat-t{display:grid;gap:20px;padding:clamp(44px,5vw,76px) var(--pad) 0}
+.ch-haat-w{display:grid;gap:22px;align-content:start}
+.ch-cta{display:flex;flex-wrap:wrap;gap:12px}
+.ch-road{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:40px var(--pad) 0;border-bottom:var(--ln) solid var(--ink-g)}
+.ch-road .ha-sprout{--h:clamp(38px,4cqw,58px)}
+.ch-haat::after{content:"";display:block;height:var(--g);margin-top:var(--g);border:solid var(--ink-g);border-width:2px 0}
+@media (max-width:479px){.ch-cta{display:grid}.ch-road .ha-sack:nth-child(2),.ch-road .ha-sprout:nth-child(2){display:none}}
+@media (min-width:900px){.ch-haat-t{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:48px}main .ch-haat h2{font-size:var(--text-h2)}html[data-lang=hi] main .ch-haat h2{font-size:var(--text-h2)}.ch-haat-w{padding-top:10px}}

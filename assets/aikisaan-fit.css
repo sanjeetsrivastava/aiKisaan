@@ -1,0 +1,53 @@
+/* Settles the class names that both aikisaan.css and the older pages use. Loaded right after aikisaan.css.
+   aikisaan.css itself is the client's file and is kept exactly as given. */
+.wrap{width:min(var(--wrap),100% - 40px);padding-inline:0} /* these pages set the side space with the width */
+/* both languages sit side by side in spans, so the Hindi line height goes on the block, not the span */
+span:lang(hi){line-height:inherit;letter-spacing:0}
+html[data-lang=hi] body{line-height:1.75}
+html[data-lang=hi] :is(h1,h2,h3){line-height:1.35;letter-spacing:0}
+[data-setlang]:lang(hi){line-height:1.2}
+.crumbs,.card p{font-size:var(--text-ui)} /* nothing people read is under 16px */
+.p-fbrand img{display:inline-block;vertical-align:middle}
+@media (max-width:899px){.p-top .p-join{display:none}} /* on phones, Join is in the menu */
+.btn-primary,.btn-primary:hover{box-shadow:none}
+.btn-ghost{background:transparent;color:var(--green)}
+.btn-ghost:hover{background:var(--mint-light);color:var(--green-hover)}
+.final .btn-ghost{color:#fff;border-color:#fff}
+.final .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.p-top .seg{border-radius:var(--radius-l)}
+.p-top .seg button{border-radius:var(--radius-s)}
+.p-top .seg button[aria-pressed=true]{background:var(--selected);color:var(--on-selected)}
+.p-nav a{border-radius:var(--radius-s)}
+.band{padding:1.2rem 1.4rem} /* the boxes in the drawing on Our story */
+main .steps li{display:block;margin:0}
+main .tabs{position:static;display:flex;padding-bottom:.4rem;background:none;border:0} /* the farmer or FPO switch on Register */
+main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-color:var(--field-line);border-radius:var(--radius-s)}
+
+/* TEXT SIZES chosen by the client on 27 Dec 2026: phone size first, computer size last, sliding between them on tablets.
+   They replace the sizes in aikisaan.css, on every page. Change them here only. */
+:root{
+ --text-h1:clamp(26px,18.26px + 1.613vw,36px);
+ --text-h2:20px;
+ --text-h3:clamp(16px,14.45px + .3226vw,18px);
+ --text-lead:var(--text-h3);
+ --text-body:clamp(14px,12.45px + .3226vw,16px);
+ --text-ui:var(--text-body);--text-small:var(--text-body);--text-label:var(--text-body)}
+.btn.btn,.ext.ext{font-size:var(--text-body)}
+.p-top .p-nav a,.p-top.p-top .seg button{font-size:var(--text-body)}
+.m-menu.m-menu .p-menu a{font-size:var(--text-h3)}
+.p-foot.p-foot :is(h2,p,li,a,span),.p-foot.p-foot .p-legal{font-size:var(--text-body)}
+/* the older pages (build.js puts class="plain" on them) had sizes of their own */
+#main.plain,#main.plain :is(p,li,li>div,td,th,dt,dd,label,figcaption,button,b,em,small,.card,.d,.role,.draft,.hint,.lab,.req,.social,.arrow,.crumbs,.crumbs *,.consent *){font-size:var(--text-body)}
+#main.plain h1{font-size:var(--text-h1)}
+#main.plain :is(h2,.bigq){font-size:var(--text-h2);line-height:1.35}
+#main.plain :is(h3,h4,summary){font-size:var(--text-h3);line-height:1.35}
+#main.plain :is(.lede,.head p,.final p){font-size:var(--text-lead)}
+#main.plain h3.sub3{font-size:var(--text-h3)!important}
+#main.plain aside li,#main.plain aside li *{font-size:var(--text-body)!important}
+.chk label span span{border:0;padding:0;background:none}
+/* typing boxes stay at 16px: below that, iPhones zoom the page in when a box is tapped */
+#main :is(input,select,textarea){font-size:16px}
+/* Login/Signup button: person and words */
+.p-top .p-join,.p-menu .btn{gap:8px;align-items:center}
+.p-top .p-join .p-ico,.p-menu .btn .p-ico{width:20px;height:20px;flex:none;fill:none;color:inherit;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:900px) and (max-width:1040px){.p-top .p-nav a{padding:0 9px}.p-top .p-join{padding-inline:.8rem}}
