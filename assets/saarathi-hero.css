@@ -1,0 +1,32 @@
+/* The Saarathi hero, after the client's own Saarathi design: black fading into the farmer's field, white words, yellow button.
+   Phones and upright tablets: picture first, words under it on black. From 1100px: words over the dark left side. */
+.sv{--sun:#f5b21a;--night:#000;position:relative;background:var(--night);color:#fff}
+.sv-pic{display:block;position:relative}
+.sv-pic img{display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:50% 12%}
+.sv-pic::after{content:"";position:absolute;inset:auto 0 -1px;height:30%;background:linear-gradient(transparent,var(--night))}
+.sv-t{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:14px var(--pad) 40px;max-width:calc(640px + 2*var(--pad))}
+/* this heading follows the design picture, so it is larger than the main headings of the other pages */
+.sv h1{font-size:clamp(34px,3.7vw,52px);line-height:1.13;font-weight:700;color:#fff;text-wrap:wrap}
+html[data-lang=hi] .sv h1{font-size:clamp(30px,3.4vw,48px);line-height:1.35}
+main .sv-p{font-size:clamp(16px,1.35vw,20px);line-height:1.55;text-wrap:pretty}
+.sv-f{display:flex;gap:8px;margin-top:6px}
+.sv-q{position:relative;flex:1;min-width:0}
+.sv-q input{width:100%;min-height:52px;padding:8px 14px;border:1px solid #fff;border-radius:8px;background:#fff;color:var(--ink-g);font:400 16px/1.4 var(--body)}
+.sv-q label{position:absolute;inset:0 14px;display:flex;align-items:center;color:#4d5a52;font-size:16px;white-space:nowrap;overflow:hidden;pointer-events:none}
+.sv-q input:not(:placeholder-shown)+label{opacity:0}
+.sv-f .btn.btn{min-height:52px;padding-inline:26px;border-radius:8px;background:var(--sun);border-color:var(--sun);color:#201400}
+.sv-f .btn.btn:hover{background:#fff;border-color:#fff}
+.sv :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sv-r:empty{display:none}
+.sv-r{font-size:var(--text-body);line-height:1.5;display:grid;gap:4px;justify-items:start}
+.sv-r button{border:0;background:none;color:#fff;font:600 var(--text-body)/1.45 var(--body);text-align:left;min-height:48px;padding:6px 0;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.sv-r a,.sv-l{color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:6px}
+.sv-l{justify-self:start}
+.sv-l:hover,.sv-r button:hover{text-decoration-thickness:3px}
+@media(min-width:1100px){
+ .sv{display:grid;align-items:center;min-height:clamp(560px,50vw,860px)}
+ .sv-pic{position:absolute;inset:0 0 0 max(0px,(100vw - 1440px)/2.8);overflow:hidden} /* on very wide screens the picture moves right with the words, so the ring never runs under them */
+ .sv-pic img{height:100%;max-height:none;object-position:0 50%}
+ .sv-pic::after{inset:0;height:auto;background:linear-gradient(rgba(0,0,0,.45),transparent 26%),linear-gradient(90deg,#000,rgba(0,0,0,.95) 6%,rgba(0,0,0,.91) 11%,rgba(0,0,0,.83) 21%,rgba(0,0,0,.7) 31%,rgba(0,0,0,.58) 41%,rgba(0,0,0,.33) 51%,rgba(0,0,0,.13) 60%,transparent 67%)}
+ .sv-t{width:min(39vw + max(0px,(100vw - 1440px)/3),var(--pad) + 460px);max-width:none;padding:44px 0 44px var(--pad)}
+}

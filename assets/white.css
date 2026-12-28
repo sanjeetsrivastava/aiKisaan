@@ -1,17 +1,17 @@
 /* aiKisaan clean white theme. Loaded after portal.css on every page, so it wins over the older cream and deep-green look.
-   White ground, black text, Kisaan Green #008000 for actions and rules, Kisaan Mint #D2F5D7 for page heads and selected things,
-   green bands, black footer. The site is white only: it stays white when the device is in dark mode, so the night-mode button is hidden. */
+   White ground, black text, Kisaan Green var(--green) for actions and rules, Kisaan Mint var(--mint) for page heads and selected things,
+   deep green bands and footer. The site is white only: it stays white when the device is in dark mode, so the night-mode button is hidden. */
 :root,:root:not([data-theme]),:root[data-theme="light"],:root[data-theme="dark"]{
  color-scheme:light;
- --bg:#fff;--surface:#fff;--ink:#0a0a0a;--muted:#414a43;--line:#dce3dc;--tint:#eef9f0;
- --brand:#0a0a0a;--leaf:#008000;--gold:#f2c56b;--gold-soft:#fdf3d9;--gold-ink:#7a5300;
- --btn-bg:#008000;--btn-solid:#008000;--btn-ink:#fff;--link:#006400;--frame:#dce3dc;
- --glass:#fff;--glass-line:#dce3dc;--shadow:0 1px 2px rgb(10 10 10/.06),0 4px 16px rgb(10 10 10/.06);
- --p-green:#008000;--p-on-green:#fff;--p-deep:#008000;--p-on-deep:#fff;--p-mint:#d2f5d7;--p-gtext:#006400;--p-wm:#0a0a0a}
+ --head:var(--font);--body:var(--font);--surface:var(--card);--tint:var(--mint-light); /* --bg, --ink, --muted and --line come from aikisaan.css */
+ --brand:var(--ink);--leaf:var(--green);--gold:var(--wheat);--gold-soft:#fdf3d9;--gold-ink:#7a5300;
+ --btn-bg:var(--green);--btn-solid:var(--green);--btn-ink:#fff;--link:var(--green-hover);--frame:var(--line);
+ --glass:#fff;--glass-line:var(--line);--shadow:0 1px 2px rgb(10 10 10/.06),0 4px 16px rgb(10 10 10/.06);
+ --p-green:var(--green);--p-on-green:#fff;--p-deep:var(--deep);--p-on-deep:#fff;--p-mint:var(--mint);--p-gtext:var(--green-hover);--p-wm:var(--ink)}
 html,body{background:#fff;color:var(--ink)}
 #themeBtn{display:none}
 a{color:var(--link)}
-:focus-visible{outline-color:#0a0a0a}
+:focus-visible{outline-color:var(--ink)}
 
 /* header: white, a thin rule, mint for the page you are on */
 .p-top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line)}
@@ -26,58 +26,58 @@ a{color:var(--link)}
 .p-tabs [aria-current=page]{color:var(--ink)}
 
 /* buttons */
-.btn-primary{background:#008000;color:#fff;border-color:#008000}
-.btn-primary:hover{background:#006400;color:#fff}
-.btn-ghost{background:#fff;border-color:#008000;color:#0a0a0a}
-.btn-ghost:hover{background:var(--p-mint);color:#0a0a0a}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-primary:hover{background:var(--green-hover);color:#fff}
+.btn-ghost{background:#fff;border-color:var(--green);color:var(--ink)}
+.btn-ghost:hover{background:var(--p-mint);color:var(--ink)}
 
 /* page heads: mint with black text instead of deep green */
 .phero{background:var(--p-mint);color:var(--ink)}
 .phero h1{color:var(--ink)}
 .phero .lede,.phero p{color:var(--ink)}
 .phero .crumbs,.phero .crumbs a,.phero .crumbs .sep{color:#2b332d}
-.phero a:not(.btn){color:#006400}
-.phero .btn-primary{background:#008000;color:#fff}
-.phero .btn-ghost{background:#fff;border-color:#008000;color:#0a0a0a}
-.phero .btn-ghost:hover{background:#eef9f0}
+.phero a:not(.btn){color:var(--green-hover)}
+.phero .btn-primary{background:var(--green);color:#fff}
+.phero .btn-ghost{background:#fff;border-color:var(--green);color:var(--ink)}
+.phero .btn-ghost:hover{background:var(--mint-light)}
 
 /* Home: the old dark hero becomes white; the FPO band and closing bands are green */
 .p-hero{background:#fff;color:var(--ink)}
 .p-hero h1{color:var(--ink)}
 .p-hero .p-lead{color:var(--muted)}
-.p-tag{color:#006400}
-.p-light{background:#008000;color:#fff;border-color:#008000}
-.p-light:hover{background:#006400;color:#fff}
-.p-ondeep{background:#fff;color:#0a0a0a;border-color:#008000}
+.p-tag{color:var(--green-hover)}
+.p-light{background:var(--green);color:#fff;border-color:var(--green)}
+.p-light:hover{background:var(--green-hover);color:#fff}
+.p-ondeep{background:#fff;color:var(--ink);border-color:var(--green)}
 .p-ondeep:hover{background:var(--p-mint)}
-.p-hero .p-scene{border:2px solid #008000}
+.p-hero .p-scene{border:2px solid var(--green)}
 .p-quick{margin-top:0}
 .p-quick a{border:2px solid var(--line);box-shadow:none}
-.p-quick a:hover{border-color:#008000}
-.p-deep,.final,:root[data-theme="dark"] .final{background:#008000;color:#fff}
+.p-quick a:hover{border-color:var(--green)}
+.p-deep,.final,:root[data-theme="dark"] .final{background:var(--deep);color:#fff}
 .p-deep h2,.final h2{color:#fff}
 .p-deep .p-lead,.final p{color:#fff}
-.p-deep .p-light,.final .btn-primary{background:#fff;color:#0a0a0a;border-color:#fff}
-.p-deep .p-light:hover,.final .btn-primary:hover{background:#f2c56b;color:#0a0a0a}
+.p-deep .p-light,.final .btn-primary{background:#fff;color:var(--ink);border-color:#fff}
+.p-deep .p-light:hover,.final .btn-primary:hover{background:var(--wheat);color:var(--ink)}
 .final .btn-ghost{background:transparent;color:#fff;border-color:#fff}
-.final .btn-ghost:hover{background:#fff;color:#0a0a0a}
+.final .btn-ghost:hover{background:#fff;color:var(--ink)}
 .final a:not(.btn){color:#fff}
 .p-deep :focus-visible,.final :focus-visible{outline-color:#fff}
 .p-cockpit{border:2px solid #fff}
 
 /* cards: flat white with a thin rule */
 .card{background:#fff;border:2px solid var(--line);box-shadow:none}
-.p-link:hover{border-color:#008000}
-.sec.alt{background:#eef9f0}
+.p-link:hover{border-color:var(--green)}
+.sec.alt{background:var(--mint-light)}
 
-/* footer: black */
-.p-foot{background:#0a0a0a;color:#e9ece9}
+/* footer: deep green */
+.p-foot{background:var(--deep);color:var(--on-deep)}
 .p-foot a{color:#fff}
-.p-fbrand p,.p-legal{color:#c9cec9}
+.p-fbrand p,.p-legal{color:var(--on-deep-muted)}
 
 /* the farmer orbit at the top of Home */
 .orbit-band{background:#fff}
-.orbit-band .orbit-stage{border-bottom:2px solid #008000}
+.orbit-band .orbit-stage{border-bottom:2px solid var(--green)}
 .orbit-item{border:0;padding:0;background:none;font:inherit;cursor:pointer;text-decoration:none}
 .orbit-disc{border:0;background:none}
 .orbit-disc img{width:100%;height:100%;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(10,10,10,.25)}
@@ -102,7 +102,7 @@ a{color:var(--link)}
 
 
 /* alignment: the header lines up with the page content below it */
-.p-top .wrap{width:min(1140px,100% - 40px)}
+.p-top .wrap{width:min(var(--wrap),100% - 40px)}
 /* Home: room between words and picture in the top section and the FPO band; the FPO picture gets more width, and stacks below the words on tablets and phones */
 .p-hero .wrap{gap:clamp(24px,4vw,56px)}
 #fpo .p-eco{gap:clamp(28px,4vw,64px);grid-template-columns:1fr}

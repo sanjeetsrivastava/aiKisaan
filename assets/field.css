@@ -1,0 +1,245 @@
+/* aiKisaan: the look of Home, Saarathi, Chaupal and Haat. Loaded last, on these four pages.
+   Forest and pale leaf green with gold. One thing is drawn across the pages: the furrow.
+   It goes across, turns at the end of the field and comes back, as a plough does; the farm things and the wheat stand on it. */
+:root{--forest:var(--deep);--moss:color-mix(in srgb,var(--deep) 72%,var(--green));--leafy:var(--mint);--earth:color-mix(in srgb,var(--mint) 86%,var(--green));--sprig:var(--on-deep-muted);--grain:var(--wheat);--ink-g:var(--ink);--text-name:calc(var(--text-h1)*1.3);
+ --pad:max(clamp(30px,7vw,100px),calc((100% - 1240px)/2)); /* where the words start */
+ --r:clamp(26px,4.4vw,60px);--ln:3px;--g:clamp(3px,.62vw,9px)}
+
+/* shared header and footer, in the same green */
+.p-top .wrap,.p-foot .wrap{width:auto;margin-inline:var(--pad)}
+.p-top :is(.p-join,.p-logo,.p-nav a),.p-top .p-ibtn{min-height:48px;min-width:48px}
+.p-top .seg{padding:2px}
+.p-top .seg button{min-height:48px;min-width:48px;font-size:var(--text-body);padding:0 .75rem}
+.p-top .seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.p-foot{background:var(--forest)}
+.p-foot :focus-visible{outline-color:#fff}
+.p-fbrand p,.p-legal{color:var(--leafy)}
+.p-legal{font-size:var(--text-body)}
+.p-foot ul{gap:0}
+.p-foot li>a,.p-foot li>span:not(.ext){display:inline-flex;align-items:center;min-height:48px;min-width:48px;padding:4px 0;line-height:1.35}
+.p-cols{gap:28px 20px;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.p-fbrand{grid-column:1/-1}
+.p-top .p-logo{margin-left:-4px} /* the leaf, not its tap area, stands on the page edge */
+@media (max-width:359px){.p-top .wrap,.p-foot .wrap{margin-inline:20px}}
+@media (max-width:479px){.p-bar{gap:4px}.p-top .seg button{padding:0 .55rem}}
+@media (min-width:700px){.p-cols{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+@media (min-width:1000px){.p-cols{grid-template-columns:1.6fr repeat(4,1fr);justify-content:normal}.p-fbrand{grid-column:auto}}
+
+main{container-type:inline-size;overflow-x:clip}
+main>*{--pad:max(clamp(30px,7vw,100px),calc((100cqw - 1240px)/2));--e:calc(var(--pad)*.42);--o:calc(var(--pad) - var(--e))}
+@media (min-width:700px){main>*{--e:calc(var(--pad)*.5)}}
+
+/* type */
+main :is(h1,h2,h3,p,ul,dl,dd){margin:0}
+main p{font-size:var(--text-body);line-height:1.6}
+html[data-lang=hi] main p{line-height:1.75}
+.ha-name{font-size:var(--text-name);line-height:.95;font-weight:700}
+html[data-lang=hi] .ha-name{line-height:1.35;margin-block:-.1em -.12em}
+main .ha-say{font-size:var(--text-h3);line-height:1.3;font-weight:400;text-wrap:balance}
+html[data-lang=hi] main .ha-say{line-height:1.5}
+main .ha-eg{font-size:var(--text-body);font-weight:600;line-height:1.5}
+main .ha-q{text-wrap:balance;font-size:var(--text-h3);font-weight:600;line-height:1.35}
+html[data-lang=hi] main .ha-q{line-height:1.55}
+main .btn{box-shadow:none;height:max-content}main .btn:not(.btn-ghost){border-color:transparent}
+.ha-cta{display:flex;flex-wrap:wrap;gap:12px}
+.ha-cta .btn-primary,.ha-sa .ha-go{background:var(--grain);border-color:var(--grain);color:var(--ink-g)}
+.ha-cta .btn-primary:hover,.ha-sa .ha-go:hover{background:#fff;border-color:#fff;color:var(--ink-g);filter:none}
+.ha-cta .btn-ghost{background:none;border-color:var(--leafy);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ha-cta .btn-ghost:hover{background:var(--leafy);color:var(--forest)}
+.ha-go{justify-self:start}
+main .btn>span{text-wrap:balance}
+@media (max-width:479px){.ha-cta{display:grid}main .btn{padding-inline:1.2rem}}
+
+/* the drawings: even 2px line at every size, onion filled gold */
+.ha-i{--skin:var(--grain);--vein:var(--forest);height:var(--h,64px);width:calc(var(--h,64px)*var(--w)/65);max-width:none;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ha-i *{vector-effect:non-scaling-stroke}
+.ha-i .ha-f{fill:currentColor;stroke:none}
+.ha-i .ha-skin{fill:var(--skin);stroke:none}
+.ha-i .ha-vein{stroke:var(--vein)}
+.ha-i .ha-neck{stroke:var(--neck,var(--grain));stroke-width:2.5}
+.ha-i .ha-cloth{fill:var(--cloth);stroke:none}
+.ha-walk{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:18px clamp(20px,3vw,44px)}
+.ha-walk p{max-width:24ch;font-size:var(--text-h3);line-height:1.4;padding-bottom:18px;text-wrap:balance}
+.ha-things{display:flex;align-items:flex-end;gap:clamp(16px,2vw,30px)}
+
+/* the furrow: the first line runs on through the page; two more lie beside it on the long runs and round each turn, and stop short on the way down */
+.ha-l,.ha-l::before,.ha-l::after{position:absolute;box-sizing:border-box;border:0 solid var(--thread);pointer-events:none}
+.ha-l{z-index:1}
+.ha-l::before,.ha-l::after{content:"";--d:var(--g)}
+.ha-l::after{--d:calc(var(--g)*2 + 2px)}
+.ha-tr{border-width:var(--ln) var(--ln) 0 0;border-top-right-radius:var(--r)}
+.ha-tr::before,.ha-tr::after{top:var(--d);right:var(--d);left:0;bottom:-46px;border-width:2px 2px 0 0;border-top-right-radius:calc(var(--r) - var(--d) - 3px)}
+.ha-tr::after{bottom:12px;left:9%}
+.ha-l5::before,.ha-l5::after{bottom:0;left:0}
+.ha-lt{border-width:var(--ln) 0 0 var(--ln);border-top-left-radius:var(--r)}
+.ha-lt::before,.ha-lt::after{top:var(--d);left:var(--d);right:0;bottom:0;border-width:2px 0 0 2px;border-top-left-radius:calc(var(--r) - var(--d) - 3px)}
+.ha-lt::after{bottom:14px}
+.ha-rb{border-width:0 var(--ln) var(--ln) 0;border-bottom-right-radius:var(--r)}
+.ha-rb::before,.ha-rb::after{left:0;right:calc(-5px - var(--d));bottom:calc(-5px - var(--d));height:200px;border-width:0 2px 2px 0;border-bottom-right-radius:calc(var(--r) + var(--d) + 2px)}
+.ha-rb::after{height:120px}
+.ha-lb{border-width:0 0 var(--ln) var(--ln);border-bottom-left-radius:var(--r)}
+.ha-lb::before,.ha-lb::after{right:0;left:calc(-5px - var(--d));bottom:calc(-5px - var(--d));height:200px;border-width:0 0 2px 2px;border-bottom-left-radius:calc(var(--r) + var(--d) + 2px)}
+.ha-lb::after{height:120px}
+.ha-hero,.ha-sa{--thread:var(--sprig)}
+.ha-ch{--thread:var(--forest)}
+.ha-ht{--thread:#fff}
+
+/* 1 hero: the farmer stands behind the forest-green field */
+.ha-hero,.ha-sa,.ha-ht{background:var(--forest);color:#fff}
+:is(.ha-hero,.ha-sa,.ha-fpo) :focus-visible{outline-color:#fff}
+.ha-hero{position:relative;padding-bottom:var(--turn);--turn:clamp(44px,5vw,72px)}
+.ha-hero picture,.ha-hero img{display:block;width:100%}
+.ha-hero img{height:auto;aspect-ratio:900/699}
+@media (min-width:701px){.ha-hero img{aspect-ratio:1.9;object-fit:cover;object-position:50% 20%}}
+@media (min-width:1000px){.ha-hero img{aspect-ratio:2000/690}}
+.ha-soil{padding:clamp(18px,2.3vw,34px) var(--pad) 0;display:grid;gap:14px 56px}
+.ha-hero h1{font-size:var(--text-h1);line-height:1.04;color:#fff;text-wrap:balance}
+html[data-lang=hi] .ha-hero h1{line-height:1.35;font-size:var(--text-h1)}
+@media (min-width:600px){.ha-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ha-hero h1{font-size:var(--text-h1)}}
+@media (min-width:1000px){.ha-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ha-hero h1{font-size:var(--text-h1)}}
+.ha-start{display:grid;gap:18px;align-content:start}
+.ha-start p{color:var(--leafy)}
+@media (min-width:1000px){.ha-soil{grid-template-columns:minmax(0,1fr) 410px}.ha-start{padding-top:8px}}
+.ha-row,.ha-row span{display:flex;align-items:flex-end}
+.ha-row{justify-content:space-between;color:var(--sprig);padding:clamp(20px,1.6vw,26px) calc(var(--pad) + var(--r)*.5) 0 var(--pad)}
+.ha-row span{gap:clamp(6px,1.1vw,18px)}
+.ha-row .ha-i{--h:calc(var(--k)*1cqw)}
+@media (min-width:700px) and (max-width:999px){.ha-row .ha-i{--h:calc(var(--k)*1.4cqw)}.ha-row>.ha-wide{display:none}}
+.ha-row .ha-wheat{--k:5.2}.ha-row .ha-sunflower{--k:6}.ha-row .ha-bee{--k:2.9;margin-bottom:3.4cqw}
+.ha-row .ha-cow{--k:5.7}.ha-row .ha-goat{--k:4.2}
+.ha-row .ha-kettle{--k:3.3}.ha-row .ha-hen{--k:3}.ha-row .ha-chilli{--k:2.5}
+.ha-row .ha-tractor{--k:6.5}.ha-row .ha-onion{--k:4.6}
+@media (min-width:1500px){.ha-row .ha-i{--h:calc(var(--k)*15px)}.ha-row .ha-bee{margin-bottom:50px}}
+@media (max-width:699px){.ha-row .ha-wide{display:none}.ha-row .ha-wheat{--h:60px}.ha-row .ha-cow{--h:54px}.ha-row .ha-tractor{--h:62px}.ha-row .ha-onion{--h:54px}}
+.ha-l1{left:0;right:var(--e);bottom:0;height:var(--turn)}
+.ha-roll{transform-origin:50% 96%}
+@keyframes ha-settle{0%{transform:rotate(-13deg)}40%{transform:rotate(8deg)}72%{transform:rotate(-3deg)}to{transform:none}} /* the onion is set down once and comes to rest */
+@media (prefers-reduced-motion:no-preference){.ha-roll{animation:ha-settle 1.1s ease-in-out .5s backwards}}
+
+/* 2 Saarathi: the store photo is the scene; the name stands on its top edge, the question on a board at its right */
+.ha-sa{position:relative;--drop:clamp(48px,5vw,72px);padding:clamp(24px,2.4vw,36px) var(--pad) var(--drop)}
+.ha-l2{left:50%;right:var(--e);top:0;bottom:var(--drop)}
+.ha-l3{left:var(--e);right:50%;bottom:0;height:calc(var(--drop) + var(--ln))}
+.ha-follow{font:400 var(--text-h3)/1.4 var(--body);color:var(--grain);text-wrap:balance}
+html[data-lang=hi] .ha-follow{line-height:1.6}
+.ha-sa-h{display:grid;gap:10px;padding:clamp(28px,3vw,40px) 0 24px}
+.ha-sa .ha-name{color:var(--leafy)}
+.ha-sa-pic{position:relative;z-index:2;display:block;height:auto;max-width:none;width:calc(100% + var(--pad)*2);margin-left:calc(var(--pad)*-1)}
+.ha-sa-t{position:relative;z-index:3;background:var(--moss);display:grid;gap:20px;margin-left:calc(var(--pad)*-1);padding:26px 26px 32px var(--pad)}
+.ha-ask{display:grid;gap:8px}
+.ha-ask .ha-eg{color:var(--wheat)}
+.ha-sa .ha-walk p{color:#fff}
+.ha-sa .ha-walk{--h:clamp(62px,6.4vw,92px);padding-top:clamp(36px,3vw,44px);color:var(--sprig)}
+.ha-sa .ha-kettle{--h:clamp(42px,4.2vw,60px)}.ha-sa .ha-hen{--h:clamp(38px,3.6vw,52px)}
+@media (max-width:699px){.ha-walk{flex-direction:column-reverse;align-items:flex-start}.ha-walk p{max-width:none;padding:0}}
+
+/* 3 Chaupal: the farmers stand on the furrow under a banyan */
+.ha-ch{position:relative;--drop:clamp(48px,5vw,72px);background:var(--leafy);color:var(--forest);padding:clamp(48px,5vw,72px) var(--pad) var(--drop);overflow:clip}
+.ha-ch::after{content:"";position:absolute;inset:auto 0 0;height:var(--drop);background:var(--earth)}
+.ha-ch .ha-walk{--neck:var(--forest);--h:clamp(64px,7.4vw,106px)}
+.ha-l4{left:var(--e);right:50%;top:0;bottom:var(--drop);z-index:3}
+.ha-l5{left:50%;right:var(--e);bottom:0;height:calc(var(--drop) + var(--ln));z-index:3}
+.ha-tree{position:absolute;max-width:none;height:auto;display:none}
+.ha-wood{fill:#a5d099}.ha-leaves{fill:#c0e2b5}
+.ha-ch-t{position:relative;z-index:2;display:grid;gap:18px;justify-items:start}
+.ha-bub{position:relative;background:#fff;border-radius:28px 28px 0 28px;padding:18px 24px 22px;display:grid;gap:4px;margin-top:8px}
+.ha-bub::after{content:"";position:absolute;right:0;top:calc(100% - 1px);width:30px;height:24px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%)}
+.ha-group{position:relative;z-index:2;display:block;height:auto;max-width:none;width:100cqw;margin:28px 0 0 calc(var(--pad)*-1)}
+@media (max-width:899px){
+ .ha-ch .ha-walk{margin-inline:calc(var(--pad)*-1);padding:26px var(--pad) 0;background:var(--earth)}
+ .ha-ch .ha-walk{z-index:1}.ha-ch .ha-group{z-index:4}
+}
+@media (min-width:700px) and (max-width:899px){.ha-group{width:80cqw}.ha-tree{display:block;width:108cqw;right:-6cqw;bottom:calc(var(--drop) + 60px)}}
+
+/* 4 Haat: a gold board hung in front of the photo */
+.ha-ht{display:flow-root;position:relative;--drop:clamp(48px,5vw,72px);padding-bottom:var(--drop)}
+.ha-ht-pic{display:block;width:100%;height:auto}
+.ha-board{position:relative;z-index:3;background:var(--grain);color:var(--ink-g);margin:-34px calc(var(--e) + 14px) 0 0;padding:36px 26px 36px var(--pad);display:grid;gap:20px;justify-items:start}
+.ha-l6{left:50%;right:var(--e);top:0;bottom:var(--drop)}
+.ha-l7{left:var(--e);right:50%;bottom:0;height:calc(var(--drop) + var(--ln))}
+.ha-tag{width:100%;border-block:3px solid var(--ink-g);padding:14px 0 8px}
+.ha-tag dl{font-size:var(--text-lead)}
+.ha-tag dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+.ha-tag dd{font-weight:700;text-align:right}
+.ha-ht .ha-walk{--h:clamp(66px,6.9vw,100px);--cloth:var(--forest);color:var(--leafy);flex-direction:row;align-items:flex-end;padding:32px var(--pad) 0}
+.ha-ht .ha-sack{--h:clamp(56px,5vw,72px)}.ha-ht .ha-sprout{--h:clamp(40px,5vw,72px)}
+
+@media (max-width:479px){.ha-ht .ha-things{gap:12px}.ha-ht .ha-walk{gap:14px}.ha-ht .ha-sprout:last-child{display:none}}
+
+/* 5 mission, purpose, principles: the same field, ploughed row by row, with the words as the crop */
+.ha-aim{--thread:var(--forest);--pt:clamp(56px,6vw,84px);position:relative;background:var(--leafy);color:var(--forest);padding:var(--pt) var(--pad) clamp(44px,4.6vw,66px)}
+/* sizes here follow the size table: section heading, introduction, small heading */
+.ha-aim h2{font-size:var(--text-h2);line-height:1.3;font-weight:700;color:var(--moss)}
+main :is(.ha-mission,.ha-purpose){font:400 var(--text-lead)/1.55 var(--body);margin-top:.5em;max-width:46em;text-wrap:pretty}
+html[data-lang=hi] main :is(.ha-mission,.ha-purpose){line-height:1.75}
+.ha-rw,.ha-pr-h,.ha-pr li{position:relative}
+.ha-m{padding-bottom:clamp(34px,3.4vw,50px)}
+.ha-p{padding-block:clamp(34px,3.2vw,46px)}
+.ha-pr-h{padding:clamp(34px,3.2vw,46px) 0 0}
+.ha-pr{list-style:none;padding:0;font:600 var(--text-h3)/1.4 var(--body);text-wrap:balance}
+html[data-lang=hi] .ha-pr{line-height:1.6}
+.ha-pr li{padding:clamp(26px,2.2vw,32px) 0 clamp(24px,1.9vw,27px)}
+html[data-lang=hi] .ha-pr li{padding-block:clamp(20px,1.9vw,26px)}
+:is(.ha-rw,.ha-pr-h,.ha-pr li)::before,:is(.ha-rw,.ha-pr-h,.ha-pr li)::after{content:"";position:absolute;box-sizing:border-box;border:0 solid var(--thread);pointer-events:none;--i:0px;--w:var(--ln);top:calc(var(--i) - var(--ln));bottom:var(--i);--rr:calc(var(--r) - var(--i))}
+:is(.ha-rw,.ha-pr-h,.ha-pr li)::after{--i:calc(var(--g) + 3px);--w:2px}
+:is(.ha-m,.ha-pr-h,.ha-pr li:nth-child(odd))::before,:is(.ha-m,.ha-pr-h,.ha-pr li:nth-child(odd))::after{left:calc(var(--i) - var(--o));right:calc(var(--r) - var(--o));border-width:var(--w) 0 var(--w) var(--w);border-radius:var(--rr) 0 0 var(--rr)}
+:is(.ha-p,.ha-pr li:nth-child(even))::before,:is(.ha-p,.ha-pr li:nth-child(even))::after{right:calc(var(--i) - var(--o));left:calc(var(--r) - var(--o));border-width:var(--w) var(--w) var(--w) 0;border-radius:0 var(--rr) var(--rr) 0}
+main .ha-aim .ha-m::before,main .ha-aim .ha-m::after{border-top-width:0;border-top-left-radius:0;top:calc(var(--pt)*-1)}
+main .ha-aim .ha-m::after{top:auto;height:120px}
+.ha-pr-h::before,.ha-pr-h::after{border-bottom-width:0!important;border-bottom-left-radius:0!important;bottom:0!important}
+main .ha-pr li:first-child::before,main .ha-pr li:first-child::after{border-top-width:0;border-top-left-radius:0;top:0}
+.ha-l8{left:var(--e);right:50%;bottom:0;height:calc(clamp(44px,4.6vw,66px) + var(--ln))}
+
+/* 6 FPO: the register across the whole width, with a long low board laid on its bottom edge */
+.ha-fpo{position:relative;overflow:clip;background:var(--leafy);color:#fff}
+.ha-fpo>img{display:block;width:100%;height:auto}
+.ha-fpo-t{position:relative;z-index:1;background:var(--forest);padding:34px var(--pad) 44px;display:grid;gap:26px}
+.ha-end{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(12px,3cqw,28px);color:var(--sprig);justify-self:start}
+@media (min-width:700px){main .ha-fpo h2{font-size:var(--text-h2)}}
+.ha-end .ha-i{--h:clamp(48px,5vw,72px)}
+.ha-end::before{content:"";position:absolute;left:calc(var(--o)*-1);right:0;top:-3000px;bottom:0;border:0 solid #fff;border-width:0 0 var(--ln) var(--ln);border-bottom-left-radius:var(--r)}
+.ha-fpo h2{white-space:nowrap;font-size:var(--text-h2);line-height:1.05;color:var(--leafy);padding-bottom:.3em}
+html[data-lang=hi] .ha-fpo h2{line-height:1.35;padding-bottom:.12em}
+.ha-fpo-w{display:grid;gap:18px}
+.ha-fpo .ha-cta{padding-top:4px}
+
+/* 7 more: four links standing on the last furrow */
+
+.ha-more::after{content:"";grid-column:1/-1;height:var(--g);margin-top:var(--g);border:solid var(--forest);border-width:2px 0}
+.ha-more{background:var(--leafy);padding:clamp(40px,4.4vw,64px) var(--pad) clamp(48px,5vw,72px);display:grid;grid-template-columns:1fr 1fr}
+.ha-more a{display:flex;align-items:flex-end;min-height:60px;padding-bottom:8px;border-bottom:var(--ln) solid var(--forest);font:600 var(--text-h3)/1.3 var(--head);color:var(--forest);text-decoration:none}
+.ha-more a:hover{background:var(--forest);color:#fff;padding-left:14px}
+@media (min-width:700px){.ha-more{grid-template-columns:repeat(4,auto);justify-content:stretch}.ha-more a:last-of-type{justify-content:flex-end}.ha-more a:nth-of-type(2),.ha-more a:nth-of-type(3){justify-content:center}}
+
+@media (min-width:900px){
+ .ha-sa{padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,32cqw,470px)}
+ .ha-sa>:is(.ha-follow,.ha-sa-h,.ha-walk){grid-column:1/-1}
+ .ha-sa-h{position:relative;z-index:3;display:flex;align-items:flex-start;gap:0 40px;padding:26px 0 0;margin-bottom:14px}
+ .ha-sa .ha-name{background:var(--forest);margin-left:calc(var(--pad)*-1);padding:0 36px 8px var(--pad)}
+  html[data-lang=hi] .ha-sa-h{margin-bottom:6px}
+ html[data-lang=hi] .ha-sa .ha-name{padding-bottom:0;clip-path:inset(0 0 calc(.18em) 0)}
+ .ha-sa-h .ha-say{font-size:var(--text-h3);line-height:1.28;max-width:24em}
+ .ha-sa-pic{grid-area:3/1/4/3;width:calc(72cqw);max-width:1270px;height:clamp(480px,41cqw,610px);object-fit:cover;object-position:0 0;align-self:start}
+ .ha-sa-t{grid-area:3/2/4/3;margin:64px 0 0;padding:30px 36px 38px;align-self:start}
+ .ha-ch{display:grid;grid-template-columns:min(410px,29cqw) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:clamp(8px,1.6vw,24px)}
+ .ha-ch-t{grid-template-columns:minmax(0,1fr);align-content:start}
+ .ha-ch .ha-name{white-space:nowrap}
+ .ha-ch .ha-walk{padding-top:38px;justify-content:flex-start;gap:22px;--h:clamp(64px,6vw,86px)}.ha-ch .ha-walk p{font-size:var(--text-h3);max-width:none;padding-bottom:12px}
+ .ha-group{grid-area:1/2/3/3;width:min(780px,51cqw);margin:0 min(90px,5cqw) 0 0;align-self:end;justify-self:end}
+ .ha-tree{display:block;width:min(940px,66cqw);right:calc(var(--pad) - min(126px,8.7cqw));bottom:var(--drop)}
+ .ha-bub{border-radius:28px}
+ .ha-bub::after{right:-26px;top:auto;bottom:34px;width:28px;height:30px;clip-path:polygon(0 0,100% 100%,0 100%)}
+ .ha-ht{--bw:clamp(420px,38cqw,550px);--run:116px}
+ .ha-ht-pic{position:absolute;right:0;top:0;width:calc(100cqw - var(--pad) - var(--bw) + 90px);height:calc(100% - var(--drop) - var(--run));object-fit:cover;object-position:50% 70%}
+ .ha-board{width:var(--bw);margin:88px 0 calc((var(--drop) + 44px)*-1) var(--pad);padding:40px 46px 46px}
+ .ha-ht .ha-walk{position:absolute;bottom:var(--drop);left:calc(var(--pad) + var(--bw) + 56px);right:calc(var(--pad) + 20px);padding:0}
+ .ha-aim{--pt:clamp(110px,9vw,136px)}
+ .ha-fpo>img{height:clamp(420px,37cqw,560px);object-fit:cover;object-position:50% 62%}
+ .ha-fpo-t{margin:-92px var(--pad) 0 0;padding:44px 56px 52px var(--pad);grid-template-columns:auto minmax(0,1fr);gap:clamp(48px,6cqw,88px);align-items:start}
+}
+@media (min-width:1500px){.ha-fpo{background:var(--forest)}.ha-fpo>img{width:1500px;margin-left:auto}} /* the register photo is small, so it is not blown up further on wide screens */
+@media (min-width:900px) and (max-width:1199px){.ha-group{width:47cqw}.ha-ht .ha-things{gap:14px}}
+@media (min-width:900px) and (max-width:999px){.ha-ht .ha-sprout:last-child{display:none}}
+
+/* the wheat of the story is drawn in gold wherever the ground is dark */
+.ha-gold{color:var(--grain)}

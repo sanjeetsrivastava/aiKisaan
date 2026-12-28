@@ -1,0 +1,195 @@
+/* aiKisaan: the shared header and menu, and the Home, Saarathi, Chaupal and Haat pages. Loaded last on every page.
+   Colours and fonts come from portal.css and white.css. */
+
+/* header: logo on the left; Saarathi, Chaupal, Haat and Join on the right; one menu button on phones */
+body{padding-bottom:0}
+.p-logo{margin-right:auto!important}
+.p-nav{margin-right:6px!important}
+.m-menubtn{border:2px solid var(--line)}
+@media (min-width:900px){.m-menubtn{display:none}}
+@media (max-width:379px){.p-logo .wm{display:block;height:19px}.p-logo .sym{width:32px;height:32px}}
+.p-sheet.m-menu{margin:0 0 auto;border-radius:0 0 20px 20px;padding:0 0 8px}
+@media (min-width:700px){.p-sheet.m-menu{margin:12px 12px auto auto;width:360px;border-radius:20px}}
+.m-menu .p-menu a{min-height:56px;font-size:19px;font-weight:600}
+.m-menu .p-menu .btn{margin-top:10px;justify-content:center;color:#fff}
+.m-menu .p-menu .btn:hover{background:var(--green-hover)}
+.p-foot li>a,.p-foot li>span{padding:8px 0;font-size:16px}
+.p-fbrand p{font-size:16px}
+.p-legal{font-size:15px}
+
+/* shared pieces */
+.m-head{max-width:46rem;margin-bottom:clamp(24px,4vw,40px)}
+.m-head h2,.m-h2{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15;margin:0}
+.m-head p{font-size:1.15rem;color:var(--muted);margin:.6rem 0 0}
+html[data-lang="hi"] :is(.m-head h2,.m-h2,.m-intro h1,.m-banner h1,.m-sa h1){line-height:1.35}
+.m-sec{padding:clamp(44px,7vw,88px) 0}
+.m-tint{background:var(--tint)}
+.m-eg{display:inline-block;font-size:16px;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);border-radius:6px;padding:1px 9px}
+.m-soon{display:inline-block;font-size:16px;margin-bottom:8px;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:3px 14px}
+.m-note{border-left:4px solid var(--wheat);background:var(--gold-soft);padding:12px 16px;border-radius:0 10px 10px 0;max-width:62ch;margin:1.2rem 0 0;color:#2d2410}
+.m-note a{color:#5c3f00;font-weight:600}
+.m-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1.08rem;color:var(--green-hover)}
+.m-go .p-ico{transition:transform .2s}
+.m-go:hover .p-ico{transform:translateX(4px)}
+.m-ticks{list-style:none;padding:0;margin:.9rem 0 .5rem;display:grid;gap:7px}
+.m-ticks li{position:relative;padding-left:28px}
+.m-ticks li::before{content:"";position:absolute;left:3px;top:.38em;width:13px;height:7px;border:solid var(--green);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.m-phone{display:block;width:min(100%,290px);height:auto;margin-inline:auto;border:9px solid var(--ink);border-radius:38px;background:var(--ink);box-shadow:0 18px 40px rgb(10 10 10/.18)}
+.m-cap{font-size:16px;color:var(--muted);text-align:center;max-width:34ch;margin:14px auto 0}
+.m-two{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media (min-width:860px){.m-two{grid-template-columns:1fr 1fr}.m-two.wide-l{grid-template-columns:1.35fr 1fr}.m-two.wide-r{grid-template-columns:1fr 1.35fr}}
+
+/* Home: the photo is never covered; the words sit under it */
+.m-hero picture,.m-hero img{display:block;width:100%}
+.m-hero img{height:auto;max-height:70vh;object-fit:cover;object-position:50% 25%;border-bottom:4px solid var(--green)}
+@media (max-width:700px){.m-hero img{max-height:none}}
+.m-intro{display:grid;gap:14px 48px;padding:clamp(24px,3.4vw,40px) 0 8px}
+.m-intro h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.08;margin:0;text-wrap:balance}
+.m-intro .p-lead{margin-top:0;color:var(--muted);font-size:1.2rem}
+.m-intro .cta{margin-top:1.1rem}
+@media (min-width:860px){.m-intro{grid-template-columns:1.05fr 1fr;align-items:start}}
+
+/* Home: the season path, one line joining the three stops */
+.m-path{list-style:none;margin:0;padding:0;position:relative}
+.m-path>li{position:relative;padding-left:62px}
+.m-path>li::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(var(--green) 0 14px,transparent 14px 22px)}
+.m-path>li:first-child::before{top:24px}
+.m-path>li:last-child::before{bottom:calc(100% - 26px)}
+.m-dot{position:absolute;left:0;top:0;z-index:1;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;box-shadow:0 0 0 6px #fff}
+.m-dot .p-ico{width:26px;height:26px}
+.m-stop{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:8px}
+.m-where{font:700 1.15rem/1.2 var(--head);color:var(--green-hover);margin:0}
+.m-stop h3{font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.2;margin:.1rem 0 .4rem}
+.m-stop p{margin:0}
+.m-stop-t>p:not(.m-where){font-size:1.1rem;max-width:44ch}
+.m-then{padding-block:26px}
+.m-then>span{display:inline-block;background:var(--p-mint);border-radius:4px 18px 18px 18px;padding:10px 18px;font-weight:600;font-size:1.08rem}
+.m-then::after{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--wheat);box-shadow:0 0 0 5px #fff}
+.m-loop{padding-bottom:0}
+.m-loop>span{background:var(--gold-soft)}
+.m-slip{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:8px;align-content:start;justify-items:start;box-shadow:0 10px 26px rgb(10 10 10/.07)}
+.m-slip p{margin:0}
+.m-q{font-weight:700;font-size:1.12rem;background:var(--p-mint);padding:9px 14px;border-radius:14px 14px 14px 4px}
+.m-role{font-size:16px;font-weight:600;background:var(--p-mint);border-radius:6px;padding:1px 8px;margin-left:4px}
+.m-tags{display:flex;flex-wrap:wrap;gap:8px}
+.m-tags>span{border:1.5px solid var(--green);color:var(--green-hover);border-radius:999px;padding:1px 12px;font-weight:600}
+.m-track3{list-style:none;padding:0;margin:4px 0 0;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.m-track3 li{position:relative;padding-top:28px;font-weight:600;color:var(--muted);font-size:16px;line-height:1.25}
+.m-track3 li::before{content:"";position:absolute;top:4px;left:0;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:3px solid #8a948b;background:#fff;z-index:1}
+.m-track3 li:not(:last-child)::after{content:"";position:absolute;top:10px;left:16px;right:0;height:4px;background:var(--line)}
+.m-track3 .on{color:var(--ink)}
+.m-track3 .on::before{background:var(--green);border-color:var(--green)}
+.m-track3 .on:not(:last-child)::after{background:var(--green)}
+@media (min-width:860px){.m-path>li{padding-left:92px}.m-path>li::before{left:33px}.m-path>li:first-child::before{top:34px}.m-dot{width:70px;height:70px}.m-dot .p-ico{width:34px;height:34px}.m-then::after{left:26px}
+ .m-stop{grid-template-columns:1fr minmax(0,430px);gap:56px;align-items:center}.m-where{margin-top:6px}}
+
+/* Saarathi: the farmer in the middle, five subjects turning around him. The circles never cross his picture. */
+.m-sa{background:var(--p-mint);padding:clamp(24px,4vw,48px) 0 clamp(28px,4vw,56px);overflow:clip}
+.m-sa h1,.m-banner h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;margin:0;text-wrap:balance}
+.m-sa .p-lead{font-size:1.2rem;margin:.9rem 0 0;max-width:46ch}
+.m-sa .m-note{background:#fff}
+.m-orbit .orbit-stage{--z:92px;--rx:min(218px,50cqw - 52px);--ry:216px;--cy:264px;--face:206px;--depth:0;height:578px;overflow:visible;border:0;border-radius:0}
+.m-face{position:absolute;left:50%;top:var(--cy);width:var(--face);height:var(--face);transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 6px var(--green)}
+.m-face img{position:absolute;left:50%;bottom:0;width:122%;max-width:none;height:auto;transform:translateX(-50%)}
+.m-ring{position:absolute;left:50%;top:var(--cy);width:calc(var(--rx)*2);height:calc(var(--ry)*2);transform:translate(-50%,-50%);border:3px dashed #7fbf86;border-radius:50%;box-sizing:border-box}
+.m-orbit .orbit-label{opacity:1;top:calc(100% + 3px);max-width:112px;padding:2px 8px;border-radius:8px;font-size:16px;line-height:1.2;text-align:center}
+.m-orbit .orbit-item:is(:hover,.is-held,:focus-visible) .orbit-label{top:calc(100% + 8px)}
+.m-orbit .orbit-item:is(:hover,.is-held,:focus-visible) .orbit-disc{transform:scale(1.1)}
+.m-orbit .orbit-pause{right:4px;bottom:0}
+@container orbit (max-width:480px){.m-orbit .orbit-stage{--z:60px;--rx:calc(50cqw - 38px);--ry:178px;--cy:210px;--face:min(138px,100cqw - 190px);height:480px}.m-orbit .orbit-label{max-width:88px;padding:1px 3px;font-size:15px}}
+@media (min-width:1000px){.m-sa .m-two{grid-template-columns:1fr 540px;gap:32px}}
+
+/* Saarathi: the five subjects as a reading list, not cards */
+.m-subj{list-style:none;padding:0;margin:0;border-top:2px solid var(--line)}
+.m-subj li{display:grid;grid-template-columns:64px 1fr;gap:4px 18px;padding:24px 0;border-bottom:2px solid var(--line);scroll-margin-top:90px}
+.m-subj img{width:64px;height:64px;grid-row:span 2}
+.m-subj h3{font-size:1.5rem;margin:0;line-height:1.2}
+.m-subj p{margin:.2rem 0 0;color:var(--muted);font-size:1.05rem}
+.m-qs{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.m-subj .m-qs li,.m-say li{display:block;border:0;padding:8px 14px;background:var(--tint);border-radius:14px 14px 14px 4px;justify-self:start}
+@media (min-width:860px){.m-subj li{grid-template-columns:76px 1fr 1.15fr;align-items:start;column-gap:28px}.m-subj img{width:76px;height:76px;grid-row:auto}.m-qs{margin:0}}
+
+.m-thread .badge,.person .badge,.faq .qmeta{font-size:16px}
+#experts .note,.person dl,.person dd,.person dt{font-size:16px!important}
+.m-note a[href^="tel:"]{white-space:nowrap}
+.m-faq{align-items:start}
+.m-faq .faq{max-width:none}
+
+/* Saarathi: one question and the people who answer it */
+.m-thread{display:grid;gap:14px}
+.m-thread>div{border-radius:16px;padding:16px 18px;border:2px solid var(--line);background:#fff}
+.m-thread p{margin:0}
+.m-thread .ask{background:var(--p-mint);border-color:var(--p-mint)}
+.m-thread .ans{margin-left:clamp(16px,5vw,44px)}
+.m-thread .exp{border-color:var(--green)}
+.m-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:700;margin-bottom:4px!important}
+.m-who .badge{font-weight:600}
+.m-ai{display:grid;gap:22px}
+@media (min-width:860px){.m-ai{grid-template-columns:1fr 1fr;gap:0}.m-ai>div+div{border-left:2px solid var(--line);padding-left:48px}.m-ai>div{padding-right:48px}}
+.m-ai h3{font-size:1.35rem;margin:0}
+
+/* Chaupal and Haat: the words on a solid panel at the left, the photo beside it. Nothing covers or darkens the photo. */
+.m-banner{background:var(--deep);color:#fff}
+.m-banner picture,.m-banner img{display:block;width:100%}
+.m-banner img{height:auto}
+.m-banner .wrap{padding:26px 0 36px}
+.m-banner p{font-size:1.2rem;max-width:42ch;margin:.9rem 0 0}
+.m-banner .btn-primary{background:#fff;color:var(--ink);border-color:#fff;box-shadow:none}
+.m-banner .btn-primary:hover{background:var(--wheat);color:var(--ink)}
+.m-banner .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+.m-banner .btn-ghost:hover{background:#fff;color:var(--ink)}
+.m-banner :focus-visible{outline-color:#fff}
+@media (min-width:860px){.m-banner{position:relative;display:grid;align-items:center;min-height:clamp(480px,41vw,720px)}
+ .m-banner picture{position:absolute;inset:0 0 0 auto;width:62%}
+ .m-banner img{height:100%;object-fit:cover;object-position:50% 45%}
+ .m-banner .wrap{padding:40px 0}.m-banner .wrap>div{max-width:calc(38vw - (100vw - min(1140px,100vw - 40px))/2 - 32px)}
+ .m-banner h1{font-size:clamp(2.1rem,3.5vw,3.4rem)}
+ .m-banner p{font-size:clamp(1.05rem,1.35vw,1.2rem)}}
+
+/* Chaupal: which place for which words */
+.m-sort{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.m-sort li{display:grid;gap:8px;align-items:center}
+.m-sort q{quotes:"“" "”";font-size:1.15rem;font-weight:600;background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 18px}
+.m-sort a{justify-self:start;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.m-sort .s a{background:#fff;color:var(--green-hover);border:2px solid var(--green)}
+.m-sort .c a,.m-sort .c span.here{background:var(--green);color:#fff}
+.m-sort .here{justify-self:start;font-weight:700;border-radius:999px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--green)}
+@media (min-width:760px){.m-sort li{grid-template-columns:1fr 190px;gap:22px}}
+.m-why{margin:0;display:grid;gap:18px}
+.m-why dt{font:700 1.3rem/1.25 var(--head)}
+.m-why dd{margin:.15rem 0 0;font-size:1.08rem;color:var(--muted)}
+.m-say{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px}
+.m-say li{font-weight:600;font-size:1.08rem;background:#fff;border:2px solid var(--line);padding:10px 18px}
+.m-photo{display:block;width:100%;height:auto;border-radius:18px}
+.m-rules{display:grid;gap:18px 48px;margin:0;padding:0;list-style:none}
+@media (min-width:760px){.m-rules{grid-template-columns:1fr 1fr}}
+.m-rules li{border-top:4px solid var(--green);padding-top:12px;font-size:1.08rem}
+.m-rules b{display:block;font:700 1.3rem/1.25 var(--head)}
+
+/* Haat: buying and selling */
+.m-shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 clamp(24px,4vw,44px);padding:0;list-style:none}
+.m-shelf li{position:relative;border-radius:14px;overflow:hidden;background:var(--tint)}
+.m-shelf li{background:#fff}
+@media (min-width:860px){.m-shelf{grid-template-columns:repeat(4,1fr);gap:18px}}
+.m-shelf img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.m-shelf span.nm{display:block;padding:8px 14px 10px;font-weight:700;font-size:1.08rem}
+.m-steps{list-style:none;counter-reset:s;margin:1.2rem 0 0;padding:0;display:grid;gap:16px}
+.m-steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px}
+.m-steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--p-mint);color:var(--green-hover);display:grid;place-items:center;font:700 1.15rem var(--head)}
+.m-steps b{display:block;font-size:1.12rem}
+.m-bill{background:#fff;border:2px solid var(--line);border-top:8px solid var(--green);border-radius:6px 6px 0 0;padding:20px 22px 26px;box-shadow:0 10px 26px rgb(10 10 10/.07);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,radial-gradient(9px at 50% 0,#000 98%,transparent) bottom/18px 9px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,radial-gradient(9px at 50% 0,#000 98%,transparent) bottom/18px 9px repeat-x}
+.m-bill h3{font-size:1.35rem;margin:6px 0 10px}
+.m-bill dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0}
+.m-bill dt,.m-bill dd{padding:9px 0;border-top:1.5px dashed #b9c4ba;margin:0}
+.m-bill dd{text-align:right;font-weight:700}
+.m-meet{display:grid;gap:14px;margin:0}
+.m-meet>div{display:grid;gap:2px 28px;padding:14px 0;border-bottom:2px solid var(--line)}
+.m-meet dt{font:700 1.3rem/1.25 var(--head)}
+.m-meet dd{margin:0;font-size:1.08rem}
+@media (min-width:760px){.m-meet>div{grid-template-columns:240px 1fr}}
+.m-mandi{border:3px solid var(--green);border-radius:22px;padding:clamp(20px,4vw,44px);scroll-margin-top:90px}
+.p-deep.m-call{padding:clamp(40px,6vw,72px) 0}
+.m-call .p-lead{max-width:52ch}
+.m-call .p-ondeep{background:transparent;color:#fff;border-color:#fff}
+.m-call .p-ondeep:hover{background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.m-go .p-ico{transition:none}}
