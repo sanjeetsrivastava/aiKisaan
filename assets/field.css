@@ -84,19 +84,53 @@ main .btn>span{text-wrap:balance}
 .ha-ch{--thread:var(--forest)}
 .ha-ht{--thread:#fff}
 
-/* 1 hero: paddy fields at sunrise, above the forest-green field */
+/* 1 the hero: paddy fields at sunrise. The words stand under the picture; from 1200px they stand in the sky at the right, above the people */
+.ha-top{position:relative;background:var(--forest);color:#fff}
+.ha-top :focus-visible{outline-color:#fff}
+.ha-top picture,.ha-top img{display:block;width:100%}
+.ha-top img{height:auto;aspect-ratio:973/756}
+.ha-top-t{display:grid;gap:14px;justify-items:start;padding:26px var(--pad) 40px}
+.ha-top h1{font-size:var(--text-h1);line-height:1.2;font-weight:700;color:#fff}
+html[data-lang=hi] .ha-top h1{line-height:1.42}
+.ha-top h1 span span{display:block}
+@media (max-width:479px){.ha-top h1{font-size:min(var(--text-h1),6.3cqw)}}
+main .ha-top-t>p{font-size:var(--text-lead)}
+.ha-top .ha-cta{padding-top:6px}
+@media (max-width:479px){.ha-top .ha-cta{width:100%}}
+@media (min-width:701px){.ha-top img{aspect-ratio:1.9;object-fit:cover;object-position:50% 60%}}
+@media (min-width:1200px){.ha-top img{aspect-ratio:2.1;object-position:50% 10%}
+ .ha-top picture::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(24,12,2,.66),rgba(24,12,2,.6) 40%,transparent 66%);-webkit-mask-image:linear-gradient(#000 44%,transparent 74%);mask-image:linear-gradient(#000 44%,transparent 74%)}
+ .ha-top-t{position:absolute;top:0;right:var(--pad);width:460px;height:50%;padding:0;align-content:center}}
+
+/* 2 what aiKisaan is, 3 mission, purpose and principles, 4 the chart */
+.ha-intro{background:#fff;color:var(--ink-g);padding:clamp(40px,4.6vw,66px) var(--pad);display:grid;gap:18px clamp(36px,5vw,72px)}
+main .ha-intro p{font-size:var(--text-lead);line-height:1.6;max-width:62ch;text-wrap:pretty}
+html[data-lang=hi] main .ha-intro p{line-height:1.8}
+@media (min-width:1000px){.ha-intro{grid-template-columns:1fr 1fr}}
+.ha-aim{background:var(--leafy);color:var(--forest);padding:clamp(40px,4.6vw,66px) var(--pad)}
+.ha-aim h2{font-size:var(--text-h2);line-height:1.3;font-weight:700;color:var(--moss)}
+main :is(.ha-mission,.ha-purpose){font:400 var(--text-lead)/1.55 var(--body);margin-top:.5em;max-width:46em;text-wrap:pretty}
+html[data-lang=hi] main :is(.ha-mission,.ha-purpose){line-height:1.75}
+.ha-two{display:grid;gap:30px clamp(36px,5vw,72px)}
+/* the furrow runs under them, and the principles stand below it */
+.ha-pr-h{margin-top:clamp(30px,3.2vw,46px)!important;padding-top:clamp(30px,3.2vw,46px);background:linear-gradient(var(--forest),var(--forest)) 0 0/100% var(--ln) no-repeat,linear-gradient(var(--forest),var(--forest)) 0 9px/100% 2px no-repeat,linear-gradient(var(--forest),var(--forest)) 0 16px/100% 2px no-repeat}
+.ha-pr{list-style:none;padding:0;margin-top:16px!important;display:grid;gap:0 clamp(24px,3vw,44px);font:600 var(--text-h3)/1.4 var(--body)}
+html[data-lang=hi] .ha-pr{line-height:1.6}
+.ha-pr li{border-top:1px solid var(--moss);padding:14px 0}
+@media (min-width:700px){.ha-two{grid-template-columns:1fr 1fr}.ha-pr{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.ha-pr{grid-template-columns:repeat(4,1fr)}}
+.ha-chain{background:#fff;padding:clamp(30px,4.6vw,66px) var(--pad)}
+.ha-chain img{display:block;width:100%;height:auto}
+
+/* 5 from a crop question to a sale: the forest-green field */
 .ha-hero,.ha-sa,.ha-ht{background:var(--forest);color:#fff}
 :is(.ha-hero,.ha-sa,.ha-fpo) :focus-visible{outline-color:#fff}
 .ha-hero{position:relative;padding-bottom:var(--turn);--turn:clamp(44px,5vw,72px)}
-.ha-hero picture,.ha-hero img{display:block;width:100%}
-.ha-hero img{height:auto;aspect-ratio:973/756}
-@media (min-width:701px){.ha-hero img{aspect-ratio:1.9;object-fit:cover;object-position:50% 60%}}
-@media (min-width:1000px){.ha-hero img{aspect-ratio:2.6;object-position:50% 54%}}
 .ha-soil{padding:clamp(18px,2.3vw,34px) var(--pad) 0;display:grid;gap:14px 56px}
-.ha-hero h1{font-size:var(--text-h1);line-height:1.04;color:#fff;text-wrap:balance}
-html[data-lang=hi] .ha-hero h1{line-height:1.35;font-size:var(--text-h1)}
-@media (min-width:600px){.ha-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ha-hero h1{font-size:var(--text-h1)}}
-@media (min-width:1000px){.ha-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ha-hero h1{font-size:var(--text-h1)}}
+.ha-hero h2{font-size:var(--text-h1);line-height:1.04;color:#fff;text-wrap:balance}
+html[data-lang=hi] .ha-hero h2{line-height:1.35;font-size:var(--text-h1)}
+@media (min-width:600px){.ha-hero h2{font-size:var(--text-h1)}html[data-lang=hi] .ha-hero h2{font-size:var(--text-h1)}}
+@media (min-width:1000px){.ha-hero h2{font-size:var(--text-h1)}html[data-lang=hi] .ha-hero h2{font-size:var(--text-h1)}}
 .ha-start{display:grid;gap:18px;align-content:start}
 .ha-start p{color:var(--leafy)}
 @media (min-width:1000px){.ha-soil{grid-template-columns:minmax(0,1fr) 410px}.ha-start{padding-top:8px}}
@@ -166,30 +200,6 @@ html[data-lang=hi] .ha-follow{line-height:1.6}
 
 @media (max-width:479px){.ha-ht .ha-things{gap:12px}.ha-ht .ha-walk{gap:14px}.ha-ht .ha-sprout:last-child{display:none}}
 
-/* 5 mission, purpose, principles: the same field, ploughed row by row, with the words as the crop */
-.ha-aim{--thread:var(--forest);--pt:clamp(56px,6vw,84px);position:relative;background:var(--leafy);color:var(--forest);padding:var(--pt) var(--pad) clamp(44px,4.6vw,66px)}
-/* sizes here follow the size table: section heading, introduction, small heading */
-.ha-aim h2{font-size:var(--text-h2);line-height:1.3;font-weight:700;color:var(--moss)}
-main :is(.ha-mission,.ha-purpose){font:400 var(--text-lead)/1.55 var(--body);margin-top:.5em;max-width:46em;text-wrap:pretty}
-html[data-lang=hi] main :is(.ha-mission,.ha-purpose){line-height:1.75}
-.ha-rw,.ha-pr-h,.ha-pr li{position:relative}
-.ha-m{padding-bottom:clamp(34px,3.4vw,50px)}
-.ha-p{padding-block:clamp(34px,3.2vw,46px)}
-.ha-pr-h{padding:clamp(34px,3.2vw,46px) 0 0}
-.ha-pr{list-style:none;padding:0;font:600 var(--text-h3)/1.4 var(--body);text-wrap:balance}
-html[data-lang=hi] .ha-pr{line-height:1.6}
-.ha-pr li{padding:clamp(26px,2.2vw,32px) 0 clamp(24px,1.9vw,27px)}
-html[data-lang=hi] .ha-pr li{padding-block:clamp(20px,1.9vw,26px)}
-:is(.ha-rw,.ha-pr-h,.ha-pr li)::before,:is(.ha-rw,.ha-pr-h,.ha-pr li)::after{content:"";position:absolute;box-sizing:border-box;border:0 solid var(--thread);pointer-events:none;--i:0px;--w:var(--ln);top:calc(var(--i) - var(--ln));bottom:var(--i);--rr:calc(var(--r) - var(--i))}
-:is(.ha-rw,.ha-pr-h,.ha-pr li)::after{--i:calc(var(--g) + 3px);--w:2px}
-:is(.ha-m,.ha-pr-h,.ha-pr li:nth-child(odd))::before,:is(.ha-m,.ha-pr-h,.ha-pr li:nth-child(odd))::after{left:calc(var(--i) - var(--o));right:calc(var(--r) - var(--o));border-width:var(--w) 0 var(--w) var(--w);border-radius:var(--rr) 0 0 var(--rr)}
-:is(.ha-p,.ha-pr li:nth-child(even))::before,:is(.ha-p,.ha-pr li:nth-child(even))::after{right:calc(var(--i) - var(--o));left:calc(var(--r) - var(--o));border-width:var(--w) var(--w) var(--w) 0;border-radius:0 var(--rr) var(--rr) 0}
-main .ha-aim .ha-m::before,main .ha-aim .ha-m::after{border-top-width:0;border-top-left-radius:0;top:calc(var(--pt)*-1)}
-main .ha-aim .ha-m::after{top:auto;height:120px}
-.ha-pr-h::before,.ha-pr-h::after{border-bottom-width:0!important;border-bottom-left-radius:0!important;bottom:0!important}
-main .ha-pr li:first-child::before,main .ha-pr li:first-child::after{border-top-width:0;border-top-left-radius:0;top:0}
-.ha-l8{left:var(--e);right:50%;bottom:0;height:calc(clamp(44px,4.6vw,66px) + var(--ln))}
-
 /* 6 FPO: the register across the whole width, with a long low board laid on its bottom edge */
 .ha-fpo{position:relative;overflow:clip;background:var(--leafy);color:#fff}
 .ha-fpo>img{display:block;width:100%;height:auto}
@@ -233,7 +243,6 @@ html[data-lang=hi] .ha-fpo h2{line-height:1.35;padding-bottom:.12em}
  .ha-ht-pic{position:absolute;right:0;top:0;width:calc(100cqw - var(--pad) - var(--bw) + 90px);height:calc(100% - var(--drop) - var(--run));object-fit:cover;object-position:50% 70%}
  .ha-board{width:var(--bw);margin:88px 0 calc((var(--drop) + 44px)*-1) var(--pad);padding:40px 46px 46px}
  .ha-ht .ha-walk{position:absolute;bottom:var(--drop);left:calc(var(--pad) + var(--bw) + 56px);right:calc(var(--pad) + 20px);padding:0}
- .ha-aim{--pt:clamp(110px,9vw,136px)}
  .ha-fpo>img{height:clamp(420px,37cqw,560px);object-fit:cover;object-position:50% 62%}
  .ha-fpo-t{margin:-92px var(--pad) 0 0;padding:44px 56px 52px var(--pad);grid-template-columns:auto minmax(0,1fr);gap:clamp(48px,6cqw,88px);align-items:start}
 }
