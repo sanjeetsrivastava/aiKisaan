@@ -51,3 +51,4 @@ main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-co
 .p-top .p-join,.p-menu .btn{gap:8px;align-items:center}
 .p-top .p-join .p-ico,.p-menu .btn .p-ico{width:20px;height:20px;flex:none;fill:none;color:inherit;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:900px) and (max-width:1040px){.p-top .p-nav a{padding:0 9px}.p-top .p-join{padding-inline:.8rem}}
+.ak-in,[data-in] .ak-out{display:none}[data-in] .ak-in{display:inline}
