@@ -45,26 +45,26 @@ html[data-lang=hi] .sa-go h3{line-height:1.4}
 .sa-plots .sa-go:focus-visible{outline:3px solid currentColor;outline-offset:8px}
 @media (prefers-reduced-motion:reduce){.sa-go svg{transition:none}}
 /* five experts inside each subject, and More for the rest */
-.sa-five{list-style:none;padding:0;margin-top:14px;display:grid;max-width:420px}
-.sa-five a{display:flex;gap:14px;align-items:center;padding:10px 0;color:inherit;text-decoration:none}
+.sa-few{list-style:none;padding:0;margin-top:14px;display:grid;max-width:420px}
+.sa-few a{display:flex;gap:14px;align-items:center;padding:10px 0;color:inherit;text-decoration:none}
 .sa-face{flex:none;width:60px;height:60px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#fff;color:var(--forest);font-size:var(--text-lead);font-weight:700;border:2px solid var(--forest)}
 .sa-who{display:grid;line-height:1.4;min-width:0}
 html[data-lang=hi] .sa-who{line-height:1.6}
 .sa-at{font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .sa-at .ext{margin-left:.3em}
-.sa-five a:hover .sa-at{text-decoration-thickness:3px}
-.sa-plots :is(.sa-five a,.sa-more-b):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sa-few a:hover .sa-at{text-decoration-thickness:3px}
+.sa-plots :is(.sa-few a,.sa-more-b):focus-visible{outline:3px solid currentColor;outline-offset:4px}
 main .sa-more-b{margin-top:14px;background:var(--forest);border-color:var(--forest);color:#fff}
 main .sa-more-b:hover{background:#fff;border-color:#fff;color:var(--forest)}
 #technology .sa-more-b{background:var(--grain);border-color:var(--grain);color:var(--ink-g)}
-@container (min-width:600px) and (max-width:999px){.sa-five{grid-template-columns:1fr 1fr;gap:0 32px;max-width:none}}
+@container (min-width:600px) and (max-width:999px){.sa-few{grid-template-columns:1fr 1fr;gap:0 32px;max-width:none}}
 .sa-plots>li{padding-block:34px 40px}
 @container (max-width:999px){.sa-plots>#projects{padding-bottom:64px}}
 @container (min-width:1000px){
  /* the rows of each plot fade out behind its words */
  :is(#farm,#business,#finance){--clear:linear-gradient(var(--plot) 43%,transparent 50%)}
  :is(#technology,#projects){--clear:linear-gradient(var(--plot) 93%,transparent)}
- .sa-five{max-width:330px}#projects .sa-five{grid-template-columns:1fr 1fr;gap:0 40px;max-width:760px}
+ .sa-few{max-width:330px}#projects .sa-few{grid-template-columns:1fr 1fr;gap:0 40px;max-width:760px}
  .sa-plots{display:grid;grid-template-columns:repeat(100,1fr);grid-template-rows:1fr 1fr}
  .sa-plots>li,.sa-plots>li:first-child{position:static;padding:56px 0 72px}
  .sa-go{flex-direction:column;align-items:flex-start;gap:16px;width:max-content;max-width:min(100%,32ch)}.sa-go svg{width:112px;height:112px}#business .sa-go{max-width:min(32ch,21cqw)}
