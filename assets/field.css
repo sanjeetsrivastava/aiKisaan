@@ -84,14 +84,14 @@ main .btn>span{text-wrap:balance}
 .ha-ch{--thread:var(--forest)}
 .ha-ht{--thread:#fff}
 
-/* 1 hero: the farmer stands behind the forest-green field */
+/* 1 hero: paddy fields at sunrise, above the forest-green field */
 .ha-hero,.ha-sa,.ha-ht{background:var(--forest);color:#fff}
 :is(.ha-hero,.ha-sa,.ha-fpo) :focus-visible{outline-color:#fff}
 .ha-hero{position:relative;padding-bottom:var(--turn);--turn:clamp(44px,5vw,72px)}
 .ha-hero picture,.ha-hero img{display:block;width:100%}
-.ha-hero img{height:auto;aspect-ratio:900/699}
-@media (min-width:701px){.ha-hero img{aspect-ratio:1.9;object-fit:cover;object-position:50% 20%}}
-@media (min-width:1000px){.ha-hero img{aspect-ratio:2000/690}}
+.ha-hero img{height:auto;aspect-ratio:973/756}
+@media (min-width:701px){.ha-hero img{aspect-ratio:1.9;object-fit:cover;object-position:50% 60%}}
+@media (min-width:1000px){.ha-hero img{aspect-ratio:2.6;object-position:50% 54%}}
 .ha-soil{padding:clamp(18px,2.3vw,34px) var(--pad) 0;display:grid;gap:14px 56px}
 .ha-hero h1{font-size:var(--text-h1);line-height:1.04;color:#fff;text-wrap:balance}
 html[data-lang=hi] .ha-hero h1{line-height:1.35;font-size:var(--text-h1)}
