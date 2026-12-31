@@ -62,3 +62,16 @@ main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-co
 .p-social li>span{opacity:.7}
 .p-social+.p-legal{margin-top:16px}
 @media (max-width:479px){.p-foot .p-social ul{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+/* Icons: one look on every page. Solid shapes in two greens, parted by gaps in the colour of the ground.
+   On a dark ground the section sets --ic1, --ic2 and --cut (field.css). */
+:is(.sp-art,.ht-art,.ak-art,.ha-i) .d{fill:var(--ic1,var(--deep))}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) .g{fill:var(--ic2,var(--green))}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) .c{fill:var(--cut,#fff)}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) .o{fill:var(--cut,#fff);stroke:var(--ic1,var(--deep));stroke-linejoin:round}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) :is(.dl,.gl,.cl){fill:none;stroke-linecap:round;stroke-linejoin:round}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) .dl{stroke:var(--ic1,var(--deep))}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) .gl{stroke:var(--ic2,var(--green))}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) :is(.cl,.cut){stroke:var(--cut,#fff);stroke-linejoin:round}
+:is(.sp-art,.ht-art,.ak-art,.ha-i) .flat{stroke-linecap:butt;stroke-linejoin:miter}
+.ak-art{display:block;align-self:flex-start;width:auto;height:88px;max-width:100%;margin-bottom:12px}
+.out h3{margin-top:0}
