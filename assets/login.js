@@ -42,6 +42,7 @@
     UsernameExistsException: both('This number already has an account. Log in, or call us if you forgot the password.', 'इस नंबर का खाता पहले से है। लॉगिन करें, या पासवर्ड भूल गए हों तो हमें फ़ोन करें।'),
     InvalidPasswordException: both('Choose a different password, with at least 8 letters or numbers.', 'दूसरा पासवर्ड चुनें, कम से कम 8 अक्षर या अंक का।'),
     TooManyRequestsException: both('Too many tries. Wait a few minutes and try again.', 'बहुत बार कोशिश हुई। कुछ मिनट रुककर फिर कोशिश करें।'),
+    cancelled: both('Login was stopped. Try again, or use your mobile number.', 'लॉगिन बीच में रुक गया। फिर कोशिश करें, या अपने मोबाइल नंबर से लॉगिन करें।'),
     offline: both('Could not connect. Check your internet and try again.', 'कनेक्ट नहीं हो सका। इंटरनेट देखें और फिर कोशिश करें।'),
     other: both('That did not work. Try again, or call us.', 'यह नहीं हो सका। फिर कोशिश करें, या हमें फ़ोन करें।')
   };
@@ -68,7 +69,7 @@
     if (!d.AuthenticationResult) throw { why: 'other' };
     var r = d.AuthenticationResult, part = r.IdToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
     var who = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(part), function (c) { return c.charCodeAt(0); })));
-    sessionStorage.setItem(KEY, JSON.stringify({ token: r.AccessToken, name: who.name || '', until: Date.now() + r.ExpiresIn * 1000 }));
+    sessionStorage.setItem(KEY, JSON.stringify({ token: r.AccessToken, name: who.name || '', until: Date.now() + r.ExpiresIn * 1000, via: d.via }));
     waiting = null; [].forEach.call(box.querySelectorAll('input[data-need$=pass]'), function (i) { i.value = ''; });
     view(); window.scrollTo(0, 0); el('account').querySelector('p').focus({ preventScroll: true });
   }
@@ -89,12 +90,51 @@
   }
   box.querySelector('[data-out]').addEventListener('click', function () {
     var s = saved(); sessionStorage.removeItem(KEY); view(); show('login', true);
-    if (s) call('GlobalSignOut', { AccessToken: s.token }).catch(function () {});
+    if (s) call('GlobalSignOut', { AccessToken: s.token }).catch(function () {}).then(function () {
+      /* on a shared phone the next person must not get into this account, so the login domain has to forget it too */
+      if (s.via && domain) location.assign(domain + '/logout?' + new URLSearchParams({ client_id: client, logout_uri: back }));
+    });
   });
   [].forEach.call(box.querySelectorAll('[data-show]'), function (b) {
     b.addEventListener('click', function () { var i = el(b.dataset.show), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', on); });
   });
-  view();
+  /* Google and Facebook. Cognito sends the person there and back to this page with a one-time code, which only this tab can use (PKCE).
+     Shown on aikisaan.com only when set up; on the test site they show, but do nothing. */
+  var TRIP = 'aikisaan-trip', domain = box.dataset.domain, back = location.origin + '/login.html', vias = box.querySelector('[data-vias]'), viaOut = vias.querySelector('[data-answer]');
+  var ready = domain ? box.dataset.social.split(' ') : [], open = 0;
+  function secret() { return b64(crypto.getRandomValues(new Uint8Array(32))); }
+  function b64(bytes) { return btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function busy(on) { [].forEach.call(vias.querySelectorAll('button'), function (b) { b.disabled = on; }); }
+  [].forEach.call(vias.querySelectorAll('[data-via]'), function (b) {
+    b.hidden = !!client && ready.indexOf(b.dataset.via) < 0; if (!b.hidden) open++;
+    b.addEventListener('click', function () {
+      if (!client) { viaOut.innerHTML = SAY.closed; return; }
+      viaOut.innerHTML = SAY.wait; busy(true);
+      var trip = { state: secret(), proof: secret(), via: b.dataset.via };
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(trip.proof)).then(function (h) {
+        sessionStorage.setItem(TRIP, JSON.stringify(trip));
+        location.assign(domain + '/oauth2/authorize?' + new URLSearchParams({ identity_provider: trip.via, response_type: 'code', client_id: client, redirect_uri: back, scope: 'openid profile aws.cognito.signin.user.admin', state: trip.state, code_challenge_method: 'S256', code_challenge: b64(new Uint8Array(h)) }));
+      }).catch(function () { viaOut.innerHTML = SAY.other; busy(false); });
+    });
+  });
+  vias.hidden = !open;
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { viaOut.innerHTML = ''; busy(false); } });
+  function returned() {
+    var q = new URLSearchParams(location.search), code = q.get('code'), trip = null;
+    if (!client || !domain || !(code || q.get('error'))) return;
+    history.replaceState(null, '', location.pathname);
+    try { trip = JSON.parse(sessionStorage.getItem(TRIP)); } catch (e) {}
+    sessionStorage.removeItem(TRIP);
+    if (!code || !trip || trip.state !== q.get('state')) { viaOut.innerHTML = SAY.cancelled; return; }
+    viaOut.innerHTML = SAY.wait; busy(true);
+    fetch(domain + '/oauth2/token', { method: 'POST', body: new URLSearchParams({ grant_type: 'authorization_code', client_id: client, code: code, redirect_uri: back, code_verifier: trip.proof }) })
+      .catch(function () { throw { why: 'offline' }; })
+      .then(function (r) { if (!r.ok) throw { why: 'other' }; return r.json(); })
+      .then(function (d) { enter({ via: trip.via, AuthenticationResult: { AccessToken: d.access_token, IdToken: d.id_token, ExpiresIn: d.expires_in } }); viaOut.innerHTML = ''; })
+      .catch(function (e) { viaOut.innerHTML = SAY[e.why] || SAY.other; })
+      .then(function () { busy(false); });
+  }
+  view(); returned();
   [].forEach.call(document.querySelectorAll('.lo form'), function (form) {
     var fields = [].slice.call(form.querySelectorAll('[data-need]'));
     fields.forEach(function (el) { el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') mark(el); }); });

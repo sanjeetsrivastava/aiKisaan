@@ -40,18 +40,17 @@ main .ch-lead{font-size:var(--text-lead);line-height:1.35;color:#fff;text-wrap:b
 .ch-hero .ha-hen{--h:clamp(42px,4.4cqw,64px)}
 .ha-l11{left:0;right:var(--e);bottom:0;height:var(--turn)}
 .ha-l11::before,.ha-l15::before,.ha-l15::after{bottom:0}.ha-l15::after{left:0}
-@media (min-width:900px) and (max-width:1099px){.ch-hero img{aspect-ratio:800/491;object-fit:cover;object-position:50% 42%}} /* only the top and bottom are cut, never a face at the side */
-@media (min-width:1100px){
- .ch-hero{display:grid;grid-template-columns:41cqw 59cqw;min-height:clamp(610px,51.5cqw,840px)}
+@media (min-width:700px) and (max-width:1279px){.ch-hero img{aspect-ratio:2;object-fit:cover;object-position:50% 45%}}
+@media (min-width:1280px){ /* the picture keeps its own shape as far as it can, so all three people stay in it */
+ .ch-hero{display:grid;grid-template-columns:40cqw 60cqw}
  .ch-hero picture{grid-area:1/2;position:relative}
- .ch-hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 38%}
+ .ch-hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:56% 50%}
  .ch-hero-t{grid-area:1/1;padding:clamp(28px,3.6cqw,56px) 28px 0 var(--pad);display:flex;flex-direction:column}
  .ch-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ch-hero h1{font-size:var(--text-h1)}
  .ch-hero .ha-things{margin-top:auto}
  .ch-hero .btn{padding-inline:1.25rem}
 }
 
-@media (min-width:1500px){.ch-hero{grid-template-columns:45cqw 55cqw}.ch-hero h1{font-size:var(--text-h1)}html[data-lang=hi] .ch-hero h1{font-size:var(--text-h1)}} /* the words start further in on wide screens, so they get a wider side */
 
 /* 2 two sides of one conversation */
 .ch-two{position:relative;display:grid;--thread:var(--forest)}

@@ -25,6 +25,16 @@
 .lo-pw button[aria-pressed=true]{text-decoration-thickness:3px}
 .lo-say{margin:0 0 20px;font-size:var(--text-h3);line-height:1.5}
 .lo-say:focus{outline:0}
+/* Google and Facebook */
+.lo-via{display:grid;gap:12px;margin-top:22px}
+.lo-or{display:flex;align-items:center;gap:14px;margin:0;font-weight:600}
+.lo-or::before,.lo-or::after{content:"";flex:1;border-top:1px solid var(--field-line)}
+.lo-via button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 16px;border:1px solid var(--field-line);border-radius:var(--radius-s);background:#fff;color:var(--ink);font:600 var(--text-body)/1.4 var(--font);cursor:pointer}
+.lo-via button:hover{border-color:var(--green)}
+.lo-via button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lo-via button:disabled{opacity:.6;cursor:default}
+.lo-via svg{width:22px;height:22px;flex:none}
+.lo-via p{margin:0}
 .lo form{scroll-margin-top:320px} /* a link to #signup still shows the heading */
 .lo-help a{white-space:nowrap}
 @media (min-width:900px){
