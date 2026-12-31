@@ -51,13 +51,11 @@ main .btn>span{text-wrap:balance}
 @media (max-width:479px){.ha-cta{display:grid}main .btn{padding-inline:1.2rem}}
 
 /* the drawings: even 2px line at every size, onion filled gold */
-.ha-i{--skin:var(--grain);--vein:var(--forest);height:var(--h,64px);width:calc(var(--h,64px)*var(--w)/65);max-width:none;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.ha-i *{vector-effect:non-scaling-stroke}
-.ha-i .ha-f{fill:currentColor;stroke:none}
-.ha-i .ha-skin{fill:var(--skin);stroke:none}
-.ha-i .ha-vein{stroke:var(--vein)}
-.ha-i .ha-neck{stroke:var(--neck,var(--grain));stroke-width:2.5}
-.ha-i .ha-cloth{fill:var(--cloth);stroke:none}
+.ha-i{height:var(--h,64px);width:calc(var(--h,64px)*var(--w)/65);max-width:none;flex:none;display:block;overflow:visible}
+/* icon colours on dark ground, and the ground colour where it is not white */
+:is(.ha-hero,.ha-sa,.ha-ht,.ha-fpo,.ch-hero,.ht-trade,.ht-end,.sa-two,.sa-on,.su-next,.su-technology){--ic1:var(--leafy);--ic2:color-mix(in srgb,var(--mint) 38%,var(--green));--cut:var(--forest)}
+:is(.ht-end,.sa-on,.su-technology){--cut:var(--moss)}
+.ha-ch .ha-walk{--cut:var(--earth)}.ch-haat{--cut:var(--grain)}
 .ha-walk{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:18px clamp(20px,3vw,44px)}
 .ha-walk p{max-width:24ch;font-size:var(--text-h3);line-height:1.4;padding-bottom:18px;text-wrap:balance}
 .ha-things{display:flex;align-items:flex-end;gap:clamp(16px,2vw,30px)}
@@ -170,7 +168,7 @@ html[data-lang=hi] .ha-follow{line-height:1.6}
 /* 3 Chaupal: the farmers stand on the furrow under a banyan */
 .ha-ch{position:relative;--drop:clamp(48px,5vw,72px);background:var(--leafy);color:var(--forest);padding:clamp(48px,5vw,72px) var(--pad) var(--drop);overflow:clip}
 .ha-ch::after{content:"";position:absolute;inset:auto 0 0;height:var(--drop);background:var(--earth)}
-.ha-ch .ha-walk{--neck:var(--forest);--h:clamp(64px,7.4vw,106px)}
+.ha-ch .ha-walk{--h:clamp(64px,7.4vw,106px)}
 .ha-l4{left:var(--e);right:50%;top:0;bottom:var(--drop);z-index:3}
 .ha-l5{left:50%;right:var(--e);bottom:0;height:calc(var(--drop) + var(--ln));z-index:3}
 .ha-tree{position:absolute;max-width:none;height:auto;display:none}
@@ -195,7 +193,7 @@ html[data-lang=hi] .ha-follow{line-height:1.6}
 .ha-tag dl{font-size:var(--text-lead)}
 .ha-tag dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
 .ha-tag dd{font-weight:700;text-align:right}
-.ha-ht .ha-walk{--h:clamp(66px,6.9vw,100px);--cloth:var(--forest);color:var(--leafy);flex-direction:row;align-items:flex-end;padding:32px var(--pad) 0}
+.ha-ht .ha-walk{--h:clamp(66px,6.9vw,100px);color:var(--leafy);flex-direction:row;align-items:flex-end;padding:32px var(--pad) 0}
 .ha-ht .ha-sack{--h:clamp(56px,5vw,72px)}.ha-ht .ha-sprout{--h:clamp(40px,5vw,72px)}
 
 @media (max-width:479px){.ha-ht .ha-things{gap:12px}.ha-ht .ha-walk{gap:14px}.ha-ht .ha-sprout:last-child{display:none}}
@@ -251,4 +249,3 @@ html[data-lang=hi] .ha-fpo h2{line-height:1.35;padding-bottom:.12em}
 @media (min-width:900px) and (max-width:999px){.ha-ht .ha-sprout:last-child{display:none}}
 
 /* the wheat of the story is drawn in gold wherever the ground is dark */
-.ha-gold{color:var(--grain)}

@@ -35,8 +35,6 @@ main .ht-hero-t>.ht-tag{font-weight:700;color:var(--wheat)}
 .ht-who li{background:#fff;color:var(--ink-g);border-radius:14px;padding:20px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 18px;align-content:start}
 .ht-who li>:not(svg){grid-column:2}.ht-who li>.ht-soon{justify-self:start}
 .ht-art{display:block;width:100%;height:auto;--cut:#fff;grid-row:1/4;align-self:start;margin-top:4px}
-.ht-art .d{fill:var(--forest)}.ht-art .g{fill:var(--green)}.ht-art .c{fill:var(--cut)}
-.ht-art :is(.dl,.gl,.cl){fill:none;stroke-linecap:round;stroke-linejoin:round}.ht-art .dl{stroke:var(--forest)}.ht-art .gl{stroke:var(--green)}.ht-art :is(.cl,.cut){stroke:var(--cut)}
 @container (min-width:700px){.ht-who ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
  .ht-who li{grid-template-columns:minmax(0,1fr);padding:26px 24px 28px}.ht-who li>:not(svg){grid-column:auto}.ht-art{grid-row:auto;width:168px;margin:0 0 16px}}
 @container (min-width:1100px){.ht-who ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -46,10 +44,10 @@ main .ht-hero-t>.ht-tag{font-weight:700;color:var(--wheat)}
 .ht-trade h2{color:var(--leafy)}
 .ht-things{display:flex;align-items:flex-end;gap:14px;color:var(--sprig)}
 .ht-trade li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;padding:20px 0;border-top:1px solid var(--sprig)}
-.ht-trade .ha-i{--h:46px}.ht-trade .ht-things{gap:8px}.ht-trade .ht-sprayer,.ht-trade .ht-basket{display:none}
+.ht-trade .ha-i{--h:46px}.ht-trade .ht-things{gap:8px}.ht-trade .ha-sprayer,.ht-trade .ha-basket{display:none}
 @container (min-width:700px){.ht-trade ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0}
  .ht-trade li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;align-items:start;padding:0;border:0}
- .ht-trade .ha-i{--h:clamp(66px,6.4cqw,88px)}.ht-trade .ht-things{gap:18px;align-self:end}.ht-trade .ha-sprout+.ha-sprout{display:none}.ht-trade .ht-sprayer{display:block}.ht-trade .ht-basket{display:block;--h:clamp(44px,4.4cqw,60px)}
+ .ht-trade .ha-i{--h:clamp(66px,6.4cqw,88px)}.ht-trade .ht-things{gap:18px;align-self:end}.ht-trade .ha-sprout+.ha-sprout{display:none}.ht-trade .ha-sprayer{display:block}.ht-trade .ha-basket{display:block;--h:clamp(44px,4.4cqw,60px)}
  .ht-trade li>div{position:relative;padding:28px 26px 0 0}
  .ht-trade li>div::before{content:"";position:absolute;top:0;left:-50cqw;right:-50cqw;height:16px;background:linear-gradient(var(--thread),var(--thread)) 0 0/100% var(--ln) no-repeat,linear-gradient(var(--thread),var(--thread)) 0 8px/100% 2px no-repeat,linear-gradient(var(--thread),var(--thread)) 0 14px/100% 2px no-repeat;pointer-events:none}}
 @container (min-width:1100px){.ht-trade ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -75,6 +73,6 @@ main .ht-now{max-width:none;margin-top:clamp(22px,2.6vw,36px);padding-top:16px;b
 /* 6 the last call: the sacks stand on the furrow */
 .ht-end{background:var(--moss);color:#fff;--thread:var(--sprig);display:grid;gap:20px;overflow:clip}
 .ht-end .ht-line{position:relative;display:flex;justify-content:flex-end;padding-bottom:16px}
-.ht-end .ha-i{--h:clamp(56px,6cqw,84px)}.ht-end .ha-gold{color:var(--grain)}
+.ht-end .ha-i{--h:clamp(56px,6cqw,84px)}
 .ht-end .ht-line::after{content:"";position:absolute;bottom:0;left:-50cqw;right:-50cqw;height:16px;background:linear-gradient(var(--thread),var(--thread)) 0 0/100% var(--ln) no-repeat,linear-gradient(var(--thread),var(--thread)) 0 8px/100% 2px no-repeat,linear-gradient(var(--thread),var(--thread)) 0 14px/100% 2px no-repeat}
 @container (min-width:900px){.ht-end .ht-line{margin-top:-70px;pointer-events:none}}
