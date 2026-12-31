@@ -52,3 +52,13 @@ main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-co
 .p-top .p-join .p-ico,.p-menu .btn .p-ico{width:20px;height:20px;flex:none;fill:none;color:inherit;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:900px) and (max-width:1040px){.p-top .p-nav a{padding:0 9px}.p-top .p-join{padding-inline:.8rem}}
 .ak-in,[data-in] .ak-out{display:none}[data-in] .ak-in{display:inline}
+/* social media accounts, at the bottom of every page */
+.p-social{margin-top:28px;border-top:1px solid rgb(255 255 255/.15);padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
+.p-foot .p-social h2{margin:0}
+.p-foot .p-social ul{display:flex;flex-wrap:wrap;gap:0 24px}
+.p-foot .p-social li>:is(a,span){display:inline-flex;align-items:center;min-height:48px;padding:0}
+.p-social svg{width:22px;height:22px;flex:none;margin-right:10px;fill:currentColor}
+.p-social .ext{margin-left:6px}
+.p-social li>span{opacity:.7}
+.p-social+.p-legal{margin-top:16px}
+@media (max-width:479px){.p-foot .p-social ul{display:grid;grid-template-columns:1fr 1fr;width:100%}}
